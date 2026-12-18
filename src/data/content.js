@@ -1,22 +1,28 @@
 /**
  * src/data/content.js
  * -------------------------------------------------------------------------
- * Todos los textos, nombres, medidas, colores y tarjetas de la experiencia.
+ * Todos los textos, nombres, medidas, cuentos, recuerdos del álbum y colores.
  * Edita este archivo libremente para personalizar cada detalle sin tocar
  * la lógica de los componentes.
+ *
+ * CÓMO AGREGAR FOTOS AL ÁLBUM MÁS ADELANTE:
+ * 1. Guarda tu foto dentro de la carpeta: public/fotos/ (ej: public/fotos/beso.jpg)
+ * 2. En `album.moments`, cambia `image: null` por `image: './fotos/beso.jpg'`
+ * 3. Ejecuta `npm run build` y haz `git push` para actualizar GitHub Pages.
  */
 
 export const CONTENT = {
   meta: {
     herName: 'Tú', // Puedes cambiarlo por su nombre o apodo
     myName: 'Yo',  // Puedes cambiarlo por tu nombre
-    herHeightCm: 157,
+    herHeightCm: 156,
     myHeightCm: 187,
     soundLabels: {
       on: 'Sonido activo',
       off: 'Silencio',
       tapHint: 'Toca para activar sonido sutil',
     },
+    albumShortcutLabel: 'Álbum',
   },
 
   palette: {
@@ -41,7 +47,7 @@ export const CONTENT = {
 
   contrast: {
     eyebrow: 'CAPÍTULO 02 · LAS PROPORCIONES',
-    title: '1.87 m frente a 1.57 m',
+    title: '1.87 m frente a 1.56 m',
     subtitle:
       'En papel, la matemática parece obvia. En la vida real, las leyes de la física se rinden contigo.',
     rulerMarks: [190, 180, 170, 160, 150],
@@ -52,26 +58,26 @@ export const CONTENT = {
     sliderLabelLeft: 'Cinta métrica',
     sliderLabelRight: 'Tu gravedad',
     meLabel: '187 cm · La calma',
-    herLabel: '157 cm · La chispa',
-    differenceBadge: '30 cm de diferencia',
+    herLabel: '156 cm · La chispa',
+    differenceBadge: '31 cm de diferencia',
     states: [
       {
         maxThreshold: 33,
         badge: 'DATO TÉCNICO',
         caption:
-          'Sí, te llevo 30 centímetros. Soy el ancla tranquila y el que alcanza los estantes altos.',
+          'Sí, te llevo 31 centímetros. Yo soy el alto tranquilo, blanco como la luna y el que alcanza los estantes de arriba.',
       },
       {
         maxThreshold: 70,
         badge: 'CURVATURA DE GRAVEDAD',
         caption:
-          'Pero apenas sonríes o entras al lugar, la escala empieza a perder todo sentido.',
+          'Pero apenas sonríes, tu calidez morenita y tu energía hacen que la escala pierda todo sentido.',
       },
       {
         maxThreshold: 100,
         badge: 'RESULTADO OFICIAL',
         caption:
-          '1.57 m con energía de diez metros: llenas todo el espacio y desnivelas la gravedad a tu favor.',
+          '1.56 m con energía de diez metros: llenas todo el espacio y desnivelas la gravedad a tu favor.',
       },
     ],
   },
@@ -94,7 +100,7 @@ export const CONTENT = {
       'Llegas tú y automáticamente sube la temperatura del lugar.',
       'Esa intensidad tuya es justo lo que hace que nada sea aburrido.',
       'No sé cómo lo haces, pero haces que todo sea más cálido y fácil.',
-      'Pequeña en estatura, gigante en presencia y en corazón.',
+      '1.56 m de estatura, gigante en presencia y en corazón.',
       'Incluso cuando te enojas dos segundos, te sigues viendo increíble.',
       'Tienes luz propia — y se nota desde el primer instante.',
     ],
@@ -128,11 +134,11 @@ export const CONTENT = {
         note: 'Tu calma segura en medio del impulso.',
       },
       {
-        id: 'gravity',
+        id: 'contrast-tone',
         index: '03',
-        calmText: 'Cuando mi lado serio se toma todo muy en serio…',
-        sparkText: '…tu sonrisa me recuerda disfrutar el momento.',
-        note: 'Desarmas cualquier seriedad en un segundo.',
+        calmText: 'Un contraste que se nota a primera vista: piel clara, calma y 1.87 m…',
+        sparkText: '…junto a tu piel morenita, tu calidez y tus 1.56 m llenos de sol.',
+        note: 'Como la luna y el atardecer en el mismo cielo.',
       },
       {
         id: 'fusion',
@@ -193,7 +199,7 @@ export const CONTENT = {
         tag: 'TU PRESENCIA',
         icon: 'Heart',
         phrase:
-          'Que con 1.57 m logres hacerte notar más que nadie en cualquier lugar al que llegues.',
+          'Que con 1.56 m logres hacerte notar más que nadie en cualquier lugar al que llegues.',
         gradient: 'from-[#F7A8B8] via-[#FF9980] to-[#F6C46D]',
         accentText: '#2A1812',
         paperTint: '#FFF6F4',
@@ -223,11 +229,93 @@ export const CONTENT = {
     ],
   },
 
+  stories: {
+    eyebrow: 'CAPÍTULO 06 · NUESTROS CUENTOS',
+    title: 'Historias que nos recuerdan a nosotros',
+    subtitle:
+      'Como en los mejores cuentos, la magia aparece cuando dos mundos que parecen opuestos se encuentran.',
+    tapHint: 'Toca cada cuento para leerlo',
+    items: [
+      {
+        id: 'sol-luna',
+        shortLabel: 'Sol y Luna',
+        origin: 'LEYENDA CLÁSICA',
+        title: 'El Sol y la Luna',
+        emblem: 'eclipse',
+        himTrait: 'Luna · 1.87 m · claro y sereno',
+        herTrait: 'Sol · 1.56 m · piel canela y radiante',
+        excerpt:
+          'Cuentan que la Luna —alta, blanca y silenciosa— y el Sol —cálido, dorado y de brillo imposible de apagar— parecían hechos para horarios distintos. Pero cuando coinciden en el mismo instante, crean el eclipse más bonito del cielo.',
+        footerLine: 'Tu luz morenita y cálida frente a mi calma nocturna.',
+      },
+      {
+        id: 'milo-kida',
+        shortLabel: 'Milo & Kida',
+        origin: 'CUENTO DE AVENTURA · ATLANTIS',
+        title: 'Milo y Kida',
+        emblem: 'crystal',
+        himTrait: 'Alto, blanco, reservado y observador',
+        herTrait: 'Morenita, magnética, intensa y luminosa',
+        excerpt:
+          'Uno viene de un mundo tranquilo, serio y lleno de calma; la otra tiene la energía viva, la piel bañada de sol y una chispa capaz de despertar una ciudad entera. Nadie imaginaba un dúo mejor.',
+        footerLine: 'Diferentes por fuera, exactamente compatibles por dentro.',
+      },
+      {
+        id: 'principito-rosa',
+        shortLabel: 'La Rosa',
+        origin: 'EL PRINCIPITO',
+        title: 'El Guardián y su Rosa',
+        emblem: 'rose',
+        himTrait: 'Paciencia, calma y cuidado constante',
+        herTrait: 'Pequeña, orgullosa, única y chispeante',
+        excerpt:
+          'En el cuento, la rosa era pequeña, coqueta y un poquito explosiva, pero bastaba escucharla para entender por qué era distinta a todas las demás del universo. Y quien la cuida con serenidad descubre que vale cada segundo.',
+        footerLine: 'Lo que te hace intensa también te hace irrepetible.',
+      },
+    ],
+  },
+
+  album: {
+    eyebrow: 'CAPÍTULO 07 · NUESTRO ÁLBUM',
+    title: 'Momentos que guardaremos aquí',
+    subtitle:
+      'Un pequeño diario vivo que empieza hoy e irá sumando nuestras fotos, lugares y fechas más importantes con el tiempo.',
+    photoPlaceholderLabel: 'Espacio reservado para nuestra foto',
+    photoPlaceholderHint: 'Próximamente aquí irá este recuerdo',
+    upcomingCard: {
+      badge: 'PRÓXIMO RECUERDO',
+      title: 'Espacio para lo que viene…',
+      description:
+        'Cada aventura, cada risa y cada lugar especial tendrá su propia página en este álbum.',
+      location: 'Por descubrir juntos',
+      tapMessage: 'Quedan muchísimas fotos bonitas por tomarnos todavía ✨',
+    },
+    /**
+     * AGREGA NUEVOS MOMENTOS AQUÍ:
+     * Copia un objeto y cambia `id`, `date`, `dateStamp`, `title`, `location`,
+     * `description` e `image` (ej: './fotos/primer-beso.jpg').
+     */
+    moments: [
+      {
+        id: 'primer-beso',
+        chapter: 'RECUERDO 01',
+        date: '25 de noviembre de 2026',
+        dateStamp: '25 · 11 · 2026',
+        title: 'Nuestro primer beso',
+        location: 'Nuestro lugar especial', // <-- Edita aquí el lugar exacto donde estuvieron
+        description:
+          'El instante en que los 31 centímetros de diferencia desaparecieron por completo y empezó oficialmente nuestra historia favorita.',
+        image: null, // <-- Cuando tengas la foto: ponla en public/fotos/primer-beso.jpg y cambia esto a './fotos/primer-beso.jpg'
+        accentGradient: 'from-[#2A1B2E] via-[#59293A] to-[#C86D5C]',
+      },
+    ],
+  },
+
   climax: {
     eyebrow: 'FINAL · UN PEQUEÑO RECORDATORIO',
     lines: [
-      'No necesitaba mil fotos ni una gran canción',
-      'para decirte algo sencillo:',
+      'Este rincón apenas comienza,',
+      'pero quería decirte algo sencillo desde ya:',
       'me encanta la luz que traes a mis días.',
     ],
     question: 'Pregunta honesta antes de cerrar…',
@@ -242,9 +330,8 @@ export const CONTENT = {
     confirmedBadge: 'MISIÓN CUMPLIDA',
     confirmedTitle: 'Esa sonrisa vale todo.',
     confirmedBody:
-      'Gracias por ser esa energía bonita que ilumina mi calma. Cuando quieras volver a leerlo, este rincón sigue siendo tuyo.',
+      'Gracias por ser esa energía bonita que ilumina mi calma. Cuando quieras volver a leerlo —o ver crecer nuestro álbum—, este rincón sigue siendo tuyo.',
     replayConfettiLabel: 'Más chispas',
     backToTopLabel: 'Volver al inicio',
   },
 };
-

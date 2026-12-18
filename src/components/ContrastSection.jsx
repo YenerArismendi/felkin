@@ -5,7 +5,7 @@ import { CONTENT } from '../data/content';
 
 export function ContrastSection({ sfx }) {
   const { contrast, meta } = CONTENT;
-  // 0 = escala física pura (187 vs 157 cm), 100 = presencia real (su gravedad gana)
+  // 0 = escala física pura (187 vs 156 cm), 100 = presencia real (su gravedad gana)
   const [gravity, setGravity] = useState(0);
 
   const normalized = gravity / 100;
@@ -125,7 +125,7 @@ export function ContrastSection({ sfx }) {
               ))}
             </div>
 
-            {/* Etiqueta flotante de 30 cm (visible en escala física) */}
+            {/* Etiqueta flotante de 31 cm (visible en escala física) */}
             <motion.div
               animate={{
                 opacity: gravity < 35 ? 1 : 0,
@@ -164,7 +164,7 @@ export function ContrastSection({ sfx }) {
                 </motion.div>
               </div>
 
-              {/* Columna 2: Ella (157 cm — cálida, brillante, gravedad expansiva) */}
+              {/* Columna 2: Ella (156 cm — cálida, brillante, gravedad expansiva) */}
               <div className="relative flex h-full w-24 flex-col items-center justify-end">
                 {/* Aura luminosa detrás de ella */}
                 <motion.div
