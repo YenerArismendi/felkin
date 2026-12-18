@@ -1,0 +1,250 @@
+/**
+ * src/data/content.js
+ * -------------------------------------------------------------------------
+ * Todos los textos, nombres, medidas, colores y tarjetas de la experiencia.
+ * Edita este archivo libremente para personalizar cada detalle sin tocar
+ * la lógica de los componentes.
+ */
+
+export const CONTENT = {
+  meta: {
+    herName: 'Tú', // Puedes cambiarlo por su nombre o apodo
+    myName: 'Yo',  // Puedes cambiarlo por tu nombre
+    herHeightCm: 157,
+    myHeightCm: 187,
+    soundLabels: {
+      on: 'Sonido activo',
+      off: 'Silencio',
+      tapHint: 'Toca para activar sonido sutil',
+    },
+  },
+
+  palette: {
+    confettiWarm: ['#F6C46D', '#FFAD85', '#FF7D6B', '#F4729A', '#FFF6EB'],
+    confettiClimax: ['#F6C46D', '#FFAD85', '#FF7D6B', '#FDE68A', '#94A3B8', '#FFF6EB'],
+  },
+
+  hero: {
+    eyebrow: 'CAPÍTULO 01 · LA CALMA',
+    headlineTop: 'Mi mundo suele ser',
+    headlineAccent: 'silencioso y sereno.',
+    subtitle:
+      'Tranquilo, reservado, en orden. Hasta que apareció una chispa imposible de ignorar.',
+    tapPrompt: 'Toca esta frase para encender el recorrido',
+    sparkReplies: [
+      'Ahí está esa luz…',
+      'Algo empezó a cambiar por aquí.',
+      'Sigue bajando, esto recién comienza.',
+    ],
+    scrollCue: 'Desliza despacio',
+  },
+
+  contrast: {
+    eyebrow: 'CAPÍTULO 02 · LAS PROPORCIONES',
+    title: '1.87 m frente a 1.57 m',
+    subtitle:
+      'En papel, la matemática parece obvia. En la vida real, las leyes de la física se rinden contigo.',
+    rulerMarks: [190, 180, 170, 160, 150],
+    modes: {
+      physical: 'Escala real (cm)',
+      presence: 'Efecto real (presencia)',
+    },
+    sliderLabelLeft: 'Cinta métrica',
+    sliderLabelRight: 'Tu gravedad',
+    meLabel: '187 cm · La calma',
+    herLabel: '157 cm · La chispa',
+    differenceBadge: '30 cm de diferencia',
+    states: [
+      {
+        maxThreshold: 33,
+        badge: 'DATO TÉCNICO',
+        caption:
+          'Sí, te llevo 30 centímetros. Soy el ancla tranquila y el que alcanza los estantes altos.',
+      },
+      {
+        maxThreshold: 70,
+        badge: 'CURVATURA DE GRAVEDAD',
+        caption:
+          'Pero apenas sonríes o entras al lugar, la escala empieza a perder todo sentido.',
+      },
+      {
+        maxThreshold: 100,
+        badge: 'RESULTADO OFICIAL',
+        caption:
+          '1.57 m con energía de diez metros: llenas todo el espacio y desnivelas la gravedad a tu favor.',
+      },
+    ],
+  },
+
+  energy: {
+    eyebrow: 'CAPÍTULO 03 · TU ENERGÍA',
+    title: 'Advertencia: alta luminosidad',
+    subtitle:
+      'Tienes esa mezcla irresistible entre ternura, sonrisa imparable y un pequeño lado explosivo que hace que todo cobre vida.',
+    buttonLabel: 'Presiona con cuidado',
+    buttonSublabel: 'Modo explosivo · activar',
+    bubbleHint: 'O revienta las chispas flotantes',
+    counterLabel: 'Chispas desatadas',
+    supernovaMessage:
+      '¡Sobrecarga de encanto! Oficialmente ya iluminaste toda la pantalla.',
+    phrases: [
+      'Tu sonrisa tiene el superpoder de arreglar el día en menos de dos segundos.',
+      'Un poquito explosiva, cien por ciento inolvidable.',
+      'Contigo hasta un momento cualquiera se siente como plan favorito.',
+      'Llegas tú y automáticamente sube la temperatura del lugar.',
+      'Esa intensidad tuya es justo lo que hace que nada sea aburrido.',
+      'No sé cómo lo haces, pero haces que todo sea más cálido y fácil.',
+      'Pequeña en estatura, gigante en presencia y en corazón.',
+      'Incluso cuando te enojas dos segundos, te sigues viendo increíble.',
+      'Tienes luz propia — y se nota desde el primer instante.',
+    ],
+    bubbles: [
+      { id: 'b1', label: 'Sonrisa', x: 14, y: 16, size: 68, delay: 0 },
+      { id: 'b2', label: 'Chispa', x: 76, y: 12, size: 62, delay: 0.6 },
+      { id: 'b3', label: 'Calidez', x: 82, y: 74, size: 70, delay: 1.1 },
+      { id: 'b4', label: 'Intensidad', x: 12, y: 72, size: 74, delay: 0.3 },
+      { id: 'b5', label: 'Magia', x: 48, y: 8, size: 56, delay: 1.5 },
+    ],
+  },
+
+  harmony: {
+    eyebrow: 'CAPÍTULO 04 · EL EQUILIBRIO',
+    title: 'Por qué encajamos',
+    subtitle:
+      'No somos iguales, y justo ahí está lo bonito: donde uno pausa, el otro ilumina.',
+    pairs: [
+      {
+        id: 'silence',
+        index: '01',
+        calmText: 'Cuando yo guardo silencio…',
+        sparkText: '…tú llenas el espacio sin esfuerzo.',
+        note: 'El ruido bonito que nunca cansa.',
+      },
+      {
+        id: 'intensity',
+        index: '02',
+        calmText: 'Cuando el mundo se acelera y todo se vuelve intenso…',
+        sparkText: '…aquí tienes un ancla tranquila para respirar.',
+        note: 'Tu calma segura en medio del impulso.',
+      },
+      {
+        id: 'gravity',
+        index: '03',
+        calmText: 'Cuando mi lado serio se toma todo muy en serio…',
+        sparkText: '…tu sonrisa me recuerda disfrutar el momento.',
+        note: 'Desarmas cualquier seriedad en un segundo.',
+      },
+      {
+        id: 'fusion',
+        index: '04',
+        calmText: 'La serenidad del cielo nocturno…',
+        sparkText: '…y la calidez de una luz que nunca se apaga.',
+        note: 'Dos ritmos distintos en la misma melodía.',
+      },
+    ],
+  },
+
+  deck: {
+    eyebrow: 'CAPÍTULO 05 · PEQUEÑAS RAZONES',
+    title: 'Detalles que me encantan de ti',
+    subtitle: 'Desliza cada carta hacia la izquierda o derecha.',
+    dragHint: 'Arrastra la carta ← o →',
+    finishedTitle: 'Y eso es solo el comienzo…',
+    finishedSubtitle:
+      'Quedan mil detalles más que prefiero seguir descubriendo contigo.',
+    resetButton: 'Volver a mezclar el mazo',
+    cards: [
+      {
+        id: 'c1',
+        number: '01',
+        tag: 'TU SONRISA',
+        icon: 'Sun',
+        phrase:
+          'La forma en que sonríes tan natural que contagias buen humor sin siquiera intentarlo.',
+        gradient: 'from-[#FF9A76] via-[#FF7D6B] to-[#F4729A]',
+        accentText: '#FFF6EB',
+        paperTint: '#FFF8F0',
+      },
+      {
+        id: 'c2',
+        number: '02',
+        tag: 'TU CALIDEZ',
+        icon: 'Sparkles',
+        phrase:
+          'Cómo conviertes cualquier conversación sencilla en el mejor rato del día.',
+        gradient: 'from-[#F6C46D] via-[#FFAD85] to-[#FF8A65]',
+        accentText: '#2A1812',
+        paperTint: '#FFF9EE',
+      },
+      {
+        id: 'c3',
+        number: '03',
+        tag: 'TU LADO EXPLOSIVO',
+        icon: 'Flame',
+        phrase:
+          'Esa chispa intensa y auténtica que te hace sentir todo con el corazón completo.',
+        gradient: 'from-[#FF7D6B] via-[#F25F7B] to-[#C84B78]',
+        accentText: '#FFF6EB',
+        paperTint: '#FFF4F2',
+      },
+      {
+        id: 'c4',
+        number: '04',
+        tag: 'TU PRESENCIA',
+        icon: 'Heart',
+        phrase:
+          'Que con 1.57 m logres hacerte notar más que nadie en cualquier lugar al que llegues.',
+        gradient: 'from-[#F7A8B8] via-[#FF9980] to-[#F6C46D]',
+        accentText: '#2A1812',
+        paperTint: '#FFF6F4',
+      },
+      {
+        id: 'c5',
+        number: '05',
+        tag: 'TU MIRADA',
+        icon: 'Star',
+        phrase:
+          'Ese brillo en tus ojos cuando hablas de algo que te emociona de verdad.',
+        gradient: 'from-[#F9B872] via-[#F28482] to-[#B56576]',
+        accentText: '#FFF6EB',
+        paperTint: '#FFF7EE',
+      },
+      {
+        id: 'c6',
+        number: '06',
+        tag: 'NUESTRO CONTRASTE',
+        icon: 'Compass',
+        phrase:
+          'Lo bien que se siente ser tu calma mientras tú eres mi dosis favorita de alegría.',
+        gradient: 'from-[#3B4D7A] via-[#9E6B7B] to-[#F6B472]',
+        accentText: '#FFF6EB',
+        paperTint: '#F8F5F0',
+      },
+    ],
+  },
+
+  climax: {
+    eyebrow: 'FINAL · UN PEQUEÑO RECORDATORIO',
+    lines: [
+      'No necesitaba mil fotos ni una gran canción',
+      'para decirte algo sencillo:',
+      'me encanta la luz que traes a mis días.',
+    ],
+    question: 'Pregunta honesta antes de cerrar…',
+    acceptLabel: 'Sí, me sacaste una sonrisa',
+    shyLabels: [
+      'Mmm, todavía no',
+      '¿Segura segura?',
+      'Intenta atraparlo 👀',
+      'Sabes que sí sonreíste',
+      'Está bien, sí sonreí ✨',
+    ],
+    confirmedBadge: 'MISIÓN CUMPLIDA',
+    confirmedTitle: 'Esa sonrisa vale todo.',
+    confirmedBody:
+      'Gracias por ser esa energía bonita que ilumina mi calma. Cuando quieras volver a leerlo, este rincón sigue siendo tuyo.',
+    replayConfettiLabel: 'Más chispas',
+    backToTopLabel: 'Volver al inicio',
+  },
+};
+
