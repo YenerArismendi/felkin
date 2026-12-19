@@ -266,6 +266,50 @@ export function useSoundEffects() {
     });
   }, [ensureContext]);
 
+  /**
+   * 6. playPageTurn()
+   * Susurro suave y realista de hoja gruesa de álbum al pasar de página.
+   */
+  const playPageTurn = useCallback(() => {
+    if (isMutedRef.current) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const duration = 0.24;
+    const sampleCount = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    // Ruido suave moldeado para imitar fricción delicada de papel grueso
+    for (let i = 0; i < sampleCount; i += 1) {
+      const env = Math.sin((i / sampleCount) * Math.PI);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.setValueAtTime(1.4, now);
+    filter.frequency.setValueAtTime(750, now);
+    filter.frequency.exponentialRampToValueAtTime(1650, now + duration * 0.55);
+    filter.frequency.exponentialRampToValueAtTime(620, now + duration);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.075, now + 0.045);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    noise.start(now);
+    noise.stop(now + duration + 0.02);
+  }, [ensureContext]);
+
   const toggleMute = useCallback(() => {
     const nextMuted = !isMutedRef.current;
     isMutedRef.current = nextMuted;
@@ -294,6 +338,7 @@ export function useSoundEffects() {
       playBoomSoft,
       playChime,
       playHeartbeat,
+      playPageTurn,
     }),
     [
       isMuted,
@@ -305,6 +350,7 @@ export function useSoundEffects() {
       playBoomSoft,
       playChime,
       playHeartbeat,
+      playPageTurn,
     ]
   );
 }
