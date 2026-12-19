@@ -1,8 +1,40 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Gamepad2, Gift, RotateCcw, Sparkles, Timer, Trophy } from 'lucide-react';
+import {
+  Activity,
+  Gamepad2,
+  Gift,
+  Heart,
+  Moon,
+  RotateCcw,
+  Ruler,
+  Sparkles,
+  Sun,
+  Trophy,
+} from 'lucide-react';
 import { CONTENT } from '../data/content';
+
+const MEMORY_ICONS = {
+  Ruler,
+  Sparkles,
+  Activity,
+  Moon,
+  Sun,
+  Heart,
+};
+
+function createShuffledDeck(pairs) {
+  const deck = pairs.flatMap((pair) => [
+    { uid: `${pair.id}-a`, pairId: pair.id, label: pair.label, icon: pair.icon, message: pair.message },
+    { uid: `${pair.id}-b`, pairId: pair.id, label: pair.label, icon: pair.icon, message: pair.message },
+  ]);
+  for (let i = deck.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
 
 /* =========================================================================
    JUEGO 1: ¿QUIÉN DE LOS DOS?
@@ -103,11 +135,10 @@ function WhoGame({ sfx }) {
               type="button"
               onClick={() => handleVote('him')}
               whileTap={{ scale: 0.95 }}
-              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${
-                selectedChoice === 'him'
+              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${selectedChoice === 'him'
                   ? 'border-slate-300 bg-slate-200 text-midnight-950'
                   : 'border-slate-500/40 bg-slate-800/70 text-slate-200 hover:border-slate-300/60'
-              }`}
+                }`}
             >
               {whoGame.himButton}
             </motion.button>
@@ -116,11 +147,10 @@ function WhoGame({ sfx }) {
               type="button"
               onClick={() => handleVote('her')}
               whileTap={{ scale: 0.95 }}
-              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${
-                selectedChoice === 'her'
+              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${selectedChoice === 'her'
                   ? 'border-warm-gold bg-gradient-to-r from-warm-gold to-warm-coral text-midnight-950'
                   : 'border-warm-gold/35 bg-warm-coral/15 text-warm-cream hover:border-warm-gold/70'
-              }`}
+                }`}
             >
               {whoGame.herButton}
             </motion.button>
@@ -155,170 +185,235 @@ function WhoGame({ sfx }) {
 }
 
 /* =========================================================================
-   JUEGO 2: ATRAPA TUS CHISPAS (15 segundos)
+   JUEGO 2: MEMORAMA DE NOSOTROS DOS (Personal y emotivo)
    ========================================================================= */
-function SparksArcadeGame({ sfx }) {
-  const { sparksGame } = CONTENT.games;
-  const [phase, setPhase] = useState('idle'); // idle | playing | done
-  const [timeLeft, setTimeLeft] = useState(15);
-  const [score, setScore] = useState(0);
-  const [best, setBest] = useState(0);
-  const [sparkPos, setSparkPos] = useState({ x: 50, y: 50, id: 1, golden: false });
+function MemoryCoupleGame({ sfx }) {
+  const { memoryGame } = CONTENT.games;
+  const [deck, setDeck] = useState(() => createShuffledDeck(memoryGame.pairs));
+  const [flippedUids, setFlippedUids] = useState([]);
+  const [matchedPairIds, setMatchedPairIds] = useState([]);
+  const [moves, setMoves] = useState(0);
+  const [unlockedPair, setUnlockedPair] = useState(null);
+  const [isLocked, setIsLocked] = useState(false);
+  const timeoutRef = useRef(null);
 
-  const moveSpark = () => {
-    setSparkPos({
-      x: 16 + Math.random() * 68,
-      y: 18 + Math.random() * 64,
-      id: Date.now() + Math.random(),
-      golden: Math.random() > 0.72,
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const totalPairs = memoryGame.pairs.length;
+  const isComplete = matchedPairIds.length === totalPairs;
+
+  const pairLookup = useMemo(() => {
+    const map = {};
+    memoryGame.pairs.forEach((p) => {
+      map[p.id] = p;
     });
+    return map;
+  }, [memoryGame.pairs]);
+
+  const handleRestart = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    sfx.playSoftPop(0.95);
+    setDeck(createShuffledDeck(memoryGame.pairs));
+    setFlippedUids([]);
+    setMatchedPairIds([]);
+    setMoves(0);
+    setUnlockedPair(null);
+    setIsLocked(false);
   };
 
-  useEffect(() => {
-    if (phase !== 'playing') return undefined;
+  const handleFlip = (card) => {
+    if (isLocked) return;
+    if (flippedUids.includes(card.uid) || matchedPairIds.includes(card.pairId)) return;
 
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          setPhase('done');
-          return 0;
+    sfx.playSoftPop(1.06);
+    sfx.vibrate(10);
+
+    const nextFlipped = [...flippedUids, card.uid];
+    setFlippedUids(nextFlipped);
+
+    if (nextFlipped.length === 2) {
+      setMoves((m) => m + 1);
+      const firstCard = deck.find((c) => c.uid === nextFlipped[0]);
+
+      if (firstCard && firstCard.pairId === card.pairId) {
+        const nextMatched = [...matchedPairIds, card.pairId];
+        setMatchedPairIds(nextMatched);
+        setFlippedUids([]);
+        setUnlockedPair(pairLookup[card.pairId]);
+
+        if (nextMatched.length === totalPairs) {
+          sfx.playChime();
+          sfx.vibrate([18, 35, 22]);
+          confetti({
+            particleCount: 50,
+            spread: 80,
+            origin: { y: 0.62 },
+            colors: CONTENT.palette.confettiWarm,
+            disableForReducedMotion: true,
+          });
+        } else {
+          sfx.playSparkle();
+          sfx.vibrate([12, 22, 12]);
+          confetti({
+            particleCount: 16,
+            spread: 50,
+            scalar: 0.75,
+            origin: { y: 0.62 },
+            colors: CONTENT.palette.confettiWarm,
+            disableForReducedMotion: true,
+          });
         }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase === 'done') {
-      setBest((prev) => Math.max(prev, score));
-      sfx.playChime();
-      confetti({
-        particleCount: 42,
-        spread: 75,
-        origin: { y: 0.62 },
-        colors: CONTENT.palette.confettiWarm,
-        disableForReducedMotion: true,
-      });
+      } else {
+        setIsLocked(true);
+        timeoutRef.current = setTimeout(() => {
+          setFlippedUids([]);
+          setIsLocked(false);
+        }, 720);
+      }
     }
-  }, [phase, score, sfx]);
-
-  const startGame = () => {
-    sfx.playBoomSoft();
-    sfx.vibrate(15);
-    setScore(0);
-    setTimeLeft(15);
-    moveSpark();
-    setPhase('playing');
   };
-
-  const catchSpark = () => {
-    if (phase !== 'playing') return;
-    const pts = sparkPos.golden ? 2 : 1;
-    setScore((s) => s + pts);
-    if (sparkPos.golden) {
-      sfx.playSparkle();
-      sfx.vibrate([12, 20, 12]);
-    } else {
-      sfx.playSoftPop(1.15);
-      sfx.vibrate(10);
-    }
-    moveSpark();
-  };
-
-  const rank =
-    [...sparksGame.ranks].reverse().find((r) => score >= r.min) || sparksGame.ranks[0];
 
   return (
     <div>
-      {/* Barra de marcador */}
-      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/8 bg-midnight-950/65 p-2.5 text-center font-mono">
-        <div>
-          <span className="block text-[9px] text-slate-400 uppercase">{sparksGame.timeLabel}</span>
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-slate-100">
-            <Timer className="h-3.5 w-3.5 text-warm-peach" />
-            {timeLeft}s
-          </span>
-        </div>
-        <div>
-          <span className="block text-[9px] text-slate-400 uppercase">{sparksGame.scoreLabel}</span>
-          <span className="text-sm font-semibold text-warm-gold">{score}</span>
-        </div>
-        <div>
-          <span className="block text-[9px] text-slate-400 uppercase">{sparksGame.bestLabel}</span>
-          <span className="text-sm font-semibold text-warm-peach">{Math.max(best, score)}</span>
-        </div>
+      {/* Marcador limpio */}
+      <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-midnight-950/65 px-4 py-2.5 font-mono text-[11px]">
+        <span className="text-slate-300">
+          {memoryGame.pairsLabel}:{' '}
+          <strong className="text-warm-gold">
+            {matchedPairIds.length}/{totalPairs}
+          </strong>
+        </span>
+        <span className="text-slate-300">
+          {memoryGame.movesLabel}:{' '}
+          <strong className="text-warm-peach">{moves}</strong>
+        </span>
       </div>
 
-      {/* Tablero de chispas */}
-      <div className="relative mt-4 h-[230px] w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-midnight-950 via-[#121626] to-[#1E1420] select-none">
-        {phase === 'idle' && (
-          <div className="flex h-full flex-col items-center justify-center px-5 text-center">
-            <Sparkles className="h-8 w-8 text-warm-gold" />
-            <h3 className="mt-3 font-serif text-xl text-warm-cream">{sparksGame.title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85">
-              {sparksGame.subtitle}
-            </p>
-            <motion.button
-              type="button"
-              onClick={startGame}
-              whileTap={{ scale: 0.94 }}
-              className="mt-5 rounded-full bg-gradient-to-r from-warm-gold to-warm-coral px-6 py-2.5 text-xs font-semibold text-midnight-950 shadow-lg"
+      {/* Mensaje bonito desbloqueado con cada pareja encontrada */}
+      <div className="mt-3 min-h-[76px] rounded-2xl border border-warm-gold/20 bg-midnight-950/60 px-3.5 py-3 flex items-center justify-center text-center">
+        <AnimatePresence mode="wait">
+          {unlockedPair ? (
+            <motion.div
+              key={unlockedPair.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25 }}
             >
-              {sparksGame.startLabel}
-            </motion.button>
-          </div>
-        )}
+              <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-warm-gold uppercase">
+                ✦ {unlockedPair.label}
+              </span>
+              <p className="mt-1 text-xs leading-relaxed text-warm-cream/95">
+                {unlockedPair.message}
+              </p>
+            </motion.div>
+          ) : (
+            <motion.p
+              key="idle-hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="text-xs leading-relaxed text-slate-300/80"
+            >
+              {memoryGame.idleHint}
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
 
-        {phase === 'playing' && (
-          <motion.button
-            key={sparkPos.id}
-            type="button"
-            onPointerDown={catchSpark}
-            initial={{ scale: 0.3, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 460, damping: 20 }}
-            style={{
-              left: `${sparkPos.x}%`,
-              top: `${sparkPos.y}%`,
-              transform: 'translate(-50%, -50%)',
-            }}
-            aria-label="Atrapar chispa"
-            className={`absolute flex h-14 w-14 items-center justify-center rounded-full shadow-lg will-change-transform ${
-              sparkPos.golden
-                ? 'border-2 border-white bg-gradient-to-br from-[#FFF3C4] via-warm-gold to-warm-coral shadow-[0_0_28px_rgba(246,196,109,0.85)]'
-                : 'border border-warm-gold/70 bg-gradient-to-br from-warm-gold via-warm-peach to-warm-rose shadow-[0_0_22px_rgba(255,145,115,0.65)]'
-            }`}
+      {/* Cuadrícula 3x4 táctil de cartas 3D */}
+      <div className="mt-4 grid grid-cols-3 gap-2.5" style={{ perspective: 900 }}>
+        {deck.map((card) => {
+          const isMatched = matchedPairIds.includes(card.pairId);
+          const isRevealed = isMatched || flippedUids.includes(card.uid);
+          const Icon = MEMORY_ICONS[card.icon] || Sparkles;
+          const isBlueHeart = card.pairId === 'aishiteru';
+
+          return (
+            <button
+              key={card.uid}
+              type="button"
+              onClick={() => handleFlip(card)}
+              disabled={isMatched}
+              aria-label={isRevealed ? card.label : 'Voltear carta'}
+              className="relative h-[78px] w-full focus:outline-none"
+            >
+              <motion.div
+                animate={{ rotateY: isRevealed ? 180 : 0 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformStyle: 'preserve-3d' }}
+                className="relative h-full w-full will-change-transform"
+              >
+                {/* Dorso cerrado */}
+                <div
+                  style={{ backfaceVisibility: 'hidden' }}
+                  className="absolute inset-0 flex items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-midnight-800 via-[#191E33] to-midnight-950 shadow-md"
+                >
+                  <span className="text-sm text-warm-gold/65">✦</span>
+                </div>
+
+                {/* Frente descubierto con dato nuestro */}
+                <div
+                  style={{
+                    transform: 'rotateY(180deg)',
+                    backfaceVisibility: 'hidden',
+                  }}
+                  className={`absolute inset-0 flex flex-col items-center justify-center rounded-2xl border px-1.5 text-center transition-colors ${isMatched
+                      ? 'border-warm-gold/70 bg-gradient-to-br from-warm-gold/25 via-warm-coral/20 to-[#2A1924] shadow-[0_0_18px_rgba(246,196,109,0.25)]'
+                      : 'border-warm-peach/45 bg-gradient-to-br from-[#241B2D] to-[#1A1524]'
+                    }`}
+                >
+                  <Icon
+                    className={`h-4 w-4 ${isBlueHeart
+                        ? 'fill-[#60A5FA] text-[#93C5FD]'
+                        : isMatched
+                          ? 'text-warm-gold'
+                          : 'text-warm-peach'
+                      }`}
+                  />
+                  <span className="mt-1 font-serif text-[11px] leading-tight text-warm-cream">
+                    {card.label}
+                  </span>
+                </div>
+              </motion.div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Cierre feliz al completar todas las parejas */}
+      <AnimatePresence>
+        {isComplete && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-4 rounded-2xl border border-warm-gold/35 bg-gradient-to-b from-warm-gold/12 to-midnight-950/75 p-4 text-center"
           >
-            <span className="font-mono text-xs font-bold text-midnight-950">
-              {sparkPos.golden ? '+2' : '✦'}
-            </span>
-          </motion.button>
-        )}
-
-        {phase === 'done' && (
-          <div className="flex h-full flex-col items-center justify-center px-5 text-center">
             <span className="font-mono text-[10px] tracking-[0.2em] text-warm-gold uppercase">
-              {score} chispas atrapadas
+              {memoryGame.finishBadge} · {moves} intentos
             </span>
-            <h3 className="mt-2 font-serif text-2xl text-warm-cream">{rank.title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85">
-              {rank.note}
+            <h4 className="mt-1 font-serif text-lg text-warm-cream">
+              {memoryGame.finishTitle}
+            </h4>
+            <p className="mt-1 text-xs leading-relaxed text-slate-200/90">
+              {memoryGame.finishBody}
             </p>
             <motion.button
               type="button"
-              onClick={startGame}
+              onClick={handleRestart}
               whileTap={{ scale: 0.94 }}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-warm-gold/45 bg-warm-gold/15 px-5 py-2.5 text-xs font-semibold text-warm-gold"
+              className="mt-3.5 inline-flex items-center gap-1.5 rounded-full border border-warm-gold/45 bg-warm-gold/15 px-4 py-2 text-xs font-semibold text-warm-gold"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              {sparksGame.retryLabel}
+              {memoryGame.restartLabel}
             </motion.button>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </div>
   );
 }
@@ -380,7 +475,6 @@ function VoucherWheelGame({ sfx }) {
     <div className="text-center">
       <p className="text-xs leading-relaxed text-slate-300/85">{wheelGame.subtitle}</p>
 
-      {/* Tarjeta tipo boleto / cupón */}
       <div className="relative mt-4 overflow-hidden rounded-2xl border border-dashed border-warm-gold/45 bg-gradient-to-br from-[#1C1626] via-[#281A24] to-[#1A1320] p-5 shadow-inner">
         <span className="font-mono text-[10px] tracking-[0.22em] text-warm-gold uppercase">
           {currentVoucher.code}
@@ -470,11 +564,10 @@ export function GamesSection({ sfx }) {
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative rounded-xl py-2.5 text-xs font-medium transition-colors ${
-                  isActive
+                className={`relative rounded-xl py-2.5 text-xs font-medium transition-colors ${isActive
                     ? 'text-midnight-950 font-semibold'
                     : 'text-slate-300/85 hover:text-warm-cream'
-                }`}
+                  }`}
               >
                 {isActive && (
                   <motion.span
@@ -500,7 +593,7 @@ export function GamesSection({ sfx }) {
               transition={{ duration: 0.25 }}
             >
               {activeTab === 'who' && <WhoGame sfx={sfx} />}
-              {activeTab === 'sparks' && <SparksArcadeGame sfx={sfx} />}
+              {activeTab === 'memory' && <MemoryCoupleGame sfx={sfx} />}
               {activeTab === 'wheel' && <VoucherWheelGame sfx={sfx} />}
             </motion.div>
           </AnimatePresence>
@@ -509,4 +602,3 @@ export function GamesSection({ sfx }) {
     </section>
   );
 }
-

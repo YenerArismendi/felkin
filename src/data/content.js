@@ -394,7 +394,7 @@ export const CONTENT = {
       'Porque este rincón también es para reírnos juntos desde el teléfono.',
     tabs: [
       { id: 'who', label: '¿Quién es?' },
-      { id: 'sparks', label: 'Chispas' },
+      { id: 'memory', label: 'Memorama' },
       { id: 'wheel', label: 'Vales' },
     ],
     whoGame: {
@@ -448,19 +448,53 @@ export const CONTENT = {
         },
       ],
     },
-    sparksGame: {
-      title: 'Atrapa tus chispas',
-      subtitle:
-        'Tienes 15 segundos para tocar todas las chispas doradas que aparezcan en mi calma.',
-      startLabel: 'Empezar reto (15s)',
-      retryLabel: 'Superar mi récord',
-      timeLabel: 'Tiempo',
-      scoreLabel: 'Chispas',
-      bestLabel: 'Récord',
-      ranks: [
-        { min: 0, title: 'Chispa tranquila ✨', note: 'Calentando motores… intenta otra ronda.' },
-        { min: 8, title: 'Sonrisa imparable ☀️', note: '¡Rápida y luminosa, justo como tú!' },
-        { min: 15, title: 'Modo Supernova 🔥', note: 'Oficialmente encendiste toda mi galaxia.' },
+    memoryGame: {
+      title: 'Memorama de nosotros dos',
+      idleHint: 'Voltea dos cartas para encontrar cada detalle nuestro y desbloquear un mensaje para ti.',
+      pairsLabel: 'Parejas',
+      movesLabel: 'Intentos',
+      restartLabel: 'Mezclar y jugar otra vez',
+      finishBadge: 'COMPLETADO',
+      finishTitle: 'Encontraste todas nuestras piezas',
+      finishBody:
+        'Cada una de estas cartas es una razón real por la que me siento tan bien contigo. Aishiteru.',
+      pairs: [
+        {
+          id: 'height',
+          label: '1.87 × 1.56',
+          icon: 'Ruler',
+          message: '31 cm exactos: hechos a la medida para que tu cabeza descanse justo contra mi pecho.',
+        },
+        {
+          id: 'kiss',
+          label: '25 Nov 2026',
+          icon: 'Sparkles',
+          message: 'Nuestro primer beso: el instante en que empezó oficialmente nuestro álbum y nuestra historia.',
+        },
+        {
+          id: 'bpm',
+          label: '100 BPM',
+          icon: 'Activity',
+          message: 'Así se me pone el corazón cada vez que sé que te voy a ver, aunque por fuera me vea muy tranquilo.',
+        },
+        {
+          id: 'eclipse',
+          label: 'Sol & Luna',
+          icon: 'Moon',
+          message: 'Mi calma blanca y silenciosa junto a tu piel morenita, tu sonrisa y toda tu luz cálida.',
+        },
+        {
+          id: 'reset',
+          label: 'Un abrazo',
+          icon: 'Sun',
+          message: 'Es increíble cómo un solo abrazo o un beso tuyo me reinicia la vida entera en dos segundos.',
+        },
+        {
+          id: 'aishiteru',
+          label: 'Aishiteru',
+          icon: 'Heart',
+          message: 'Siempre fui una persona muy solitaria, pero contigo quiero que siempre estés a mi lado. Quiero que seas tú.',
+        },
       ],
     },
     wheelGame: {
