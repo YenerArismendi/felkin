@@ -194,6 +194,16 @@ export function ClimaxSection({ sfx, onOpenAlbum }) {
                 {climax.confirmedBody}
               </p>
 
+              <div className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-[#60A5FA]/30 bg-[#60A5FA]/10 px-4 py-1.5">
+                <span className="font-serif text-base italic tracking-[0.12em] text-[#DBEAFE]">
+                  {CONTENT.meta.signatureWord}
+                </span>
+                <Heart
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 fill-[#60A5FA] text-[#93C5FD]"
+                />
+              </div>
+
               <div className="mt-7 flex flex-col items-center gap-3">
                 {onOpenAlbum && (
                   <motion.button

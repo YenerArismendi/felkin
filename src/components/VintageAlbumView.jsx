@@ -126,11 +126,10 @@ function AlbumPaperSheet({
 
           {page.type === 'moment' ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${
-                page.data.isPrimary
-                  ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
-                  : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
-              }`}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${page.data.isPrimary
+                ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
+                : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
+                }`}
             >
               {page.data.stampLabel}
             </span>
@@ -279,9 +278,12 @@ function AlbumPaperBackFace() {
       }}
     >
       {/* Sutil marca de agua del papel antiguo */}
-      <div className="flex flex-col items-center opacity-25 text-[#6D4E35]">
-        <Heart className="h-8 w-8" />
-        <span className="mt-2 font-hand text-2xl">25 · XI · 2026</span>
+      <div className="flex flex-col items-center opacity-30 text-[#6D4E35]">
+        <Heart className="h-7 w-7 fill-[#60A5FA]/70 text-[#3B82F6]/80" />
+        <span className="mt-2 font-serif text-lg italic tracking-[0.1em]">
+          {CONTENT.meta.signatureWord}
+        </span>
+        <span className="mt-0.5 font-hand text-xl">25 · XI · 2026</span>
       </div>
     </div>
   );
@@ -613,7 +615,16 @@ export function VintageAlbumView({ sfx, onBack }) {
                       {album.coverTitle}
                     </h2>
                     <div className="mx-auto my-3 h-[1px] w-16 bg-gradient-to-r from-transparent via-[#D4AF6A]/75 to-transparent" />
-                    <p className="font-hand text-xl text-[#E6C999]">
+                    <div className="inline-flex items-center justify-center gap-2">
+                      <span className="font-serif text-lg italic tracking-[0.08em] text-[#F5E3C3]">
+                        {meta.signatureWord}
+                      </span>
+                      <Heart
+                        aria-hidden="true"
+                        className="h-4 w-4 fill-[#60A5FA] text-[#93C5FD] drop-shadow-[0_0_8px_rgba(96,165,250,0.7)]"
+                      />
+                    </div>
+                    <p className="mt-1.5 font-hand text-xl text-[#E6C999]">
                       {album.coverDate}
                     </p>
                     <p className="mt-2 font-mono text-[9px] tracking-[0.18em] text-[#C8AE86]/80 uppercase">
@@ -654,11 +665,10 @@ export function VintageAlbumView({ sfx, onBack }) {
                       key={p.type === 'moment' ? p.data.id : 'blank'}
                       type="button"
                       onClick={() => animateFluidTurn(idx)}
-                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
-                        isCurrent
-                          ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
-                          : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
-                      }`}
+                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${isCurrent
+                        ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
+                        : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
+                        }`}
                     >
                       {isPrimary && (
                         <Star className="h-2.5 w-2.5 fill-current text-[#B57B2C]" />

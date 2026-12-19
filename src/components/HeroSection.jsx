@@ -140,6 +140,26 @@ export function HeroSection({ sfx }) {
             transition={{ duration: 0.6 }}
           />
 
+          {/* Firma poética "Aishiteru" con resplandor sutil */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mb-5 flex items-center gap-3"
+          >
+            <span className="h-[1px] w-7 bg-gradient-to-r from-transparent to-warm-gold/60" />
+            <motion.span
+              animate={{
+                opacity: tapCount > 0 ? [0.9, 1, 0.9] : [0.75, 0.98, 0.75],
+              }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="font-serif text-xl italic tracking-[0.14em] text-transparent bg-clip-text bg-gradient-to-r from-[#93C5FD] via-warm-cream to-warm-gold drop-shadow-[0_0_16px_rgba(246,196,109,0.28)]"
+            >
+              {CONTENT.meta.signatureWord}
+            </motion.span>
+            <span className="h-[1px] w-7 bg-gradient-to-l from-transparent to-warm-gold/60" />
+          </motion.div>
+
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

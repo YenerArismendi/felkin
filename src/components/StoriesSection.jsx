@@ -531,6 +531,9 @@ export function StoriesSection({ sfx }) {
                   <p className="mt-2 font-serif text-base italic text-warm-peach">
                     {readingStory.footerLine}
                   </p>
+                  <span className="mt-3 font-serif text-xs italic tracking-[0.18em] text-[#93C5FD]/75">
+                    — {CONTENT.meta.signatureWord} —
+                  </span>
                   <motion.button
                     type="button"
                     onClick={handleCloseReader}

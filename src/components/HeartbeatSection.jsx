@@ -170,6 +170,15 @@ export function HeartbeatSection({ sfx }) {
                 <p className="mt-4 font-serif text-2xl italic text-warm-gold text-center">
                   “{heartbeat.confessionClosing}”
                 </p>
+                <div className="mt-3 flex items-center justify-center gap-1.5 opacity-90">
+                  <span className="font-serif text-sm italic tracking-[0.12em] text-[#BFDBFE]">
+                    {CONTENT.meta.signatureWord}
+                  </span>
+                  <Heart
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 fill-[#60A5FA] text-[#93C5FD]"
+                  />
+                </div>
               </motion.div>
             ) : (
               <motion.p

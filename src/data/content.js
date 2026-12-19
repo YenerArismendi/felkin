@@ -20,6 +20,7 @@ export const CONTENT = {
     myHeightCm: 187,
     milestoneDate: '25 · XI · 2026',
     sealText: '1.87 × 1.56 · Desde el 25.11.2026',
+    signatureWord: 'Aishiteru',
     soundLabels: {
       on: 'Sonido activo',
       off: 'Silencio',
