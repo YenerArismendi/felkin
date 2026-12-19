@@ -231,6 +231,41 @@ export function useSoundEffects() {
     });
   }, [ensureContext]);
 
+  /**
+   * 5. playHeartbeat()
+   * Doble latido cálido y grave ("lub-dub") para la sección del pulso a 100.
+   */
+  const playHeartbeat = useCallback(() => {
+    if (isMutedRef.current) return;
+    const ctx = ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const beats = [
+      { offset: 0, startFreq: 92, endFreq: 42, peak: 0.22 },
+      { offset: 0.16, startFreq: 78, endFreq: 38, peak: 0.16 },
+    ];
+
+    beats.forEach(({ offset, startFreq, endFreq, peak }) => {
+      const t = now + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, t + 0.13);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(peak, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.18);
+    });
+  }, [ensureContext]);
+
   const toggleMute = useCallback(() => {
     const nextMuted = !isMutedRef.current;
     isMutedRef.current = nextMuted;
@@ -258,6 +293,7 @@ export function useSoundEffects() {
       playSparkle,
       playBoomSoft,
       playChime,
+      playHeartbeat,
     }),
     [
       isMuted,
@@ -268,6 +304,7 @@ export function useSoundEffects() {
       playSparkle,
       playBoomSoft,
       playChime,
+      playHeartbeat,
     ]
   );
 }

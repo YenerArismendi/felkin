@@ -101,16 +101,19 @@ export function HeroSection({ sfx }) {
         ))}
       </div>
 
-      {/* Eyebrow superior */}
+      {/* Eyebrow superior + sello personal de los dos */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mt-4"
+        className="relative z-10 mt-4 flex flex-col items-center gap-2"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-midnight-900/60 px-3.5 py-1 font-mono text-[10px] tracking-[0.22em] text-slate-400 uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-midnight-900/60 px-3.5 py-1 font-mono text-[10px] tracking-[0.22em] text-slate-300 uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-warm-gold" />
           {hero.eyebrow}
+        </span>
+        <span className="font-mono text-[10px] tracking-[0.18em] text-warm-peach/75">
+          {CONTENT.meta.sealText}
         </span>
       </motion.div>
 

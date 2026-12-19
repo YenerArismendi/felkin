@@ -1,28 +1,32 @@
 /**
  * src/data/content.js
  * -------------------------------------------------------------------------
- * Todos los textos, nombres, medidas, cuentos, recuerdos del álbum y colores.
- * Edita este archivo libremente para personalizar cada detalle sin tocar
- * la lógica de los componentes.
+ * TODO el contenido personal de nuestro espacio está centralizado aquí.
+ * Edita nombres, apodos, fechas, juegos, cuentos y páginas del álbum sin
+ * tocar el resto del código.
  *
- * CÓMO AGREGAR FOTOS AL ÁLBUM MÁS ADELANTE:
- * 1. Guarda tu foto dentro de la carpeta: public/fotos/ (ej: public/fotos/beso.jpg)
- * 2. En `album.moments`, cambia `image: null` por `image: './fotos/beso.jpg'`
- * 3. Ejecuta `npm run build` y haz `git push` para actualizar GitHub Pages.
+ * CÓMO AGREGAR FOTOS AL ÁLBUM ANTIGUO:
+ * 1. Guarda tu foto en: public/fotos/ (ej: public/fotos/primer-beso.jpg)
+ * 2. En `album.moments`, cambia `image: null` por `image: './fotos/primer-beso.jpg'`
+ * 3. Ejecuta `npm run build` y haz `git push`.
  */
 
 export const CONTENT = {
   meta: {
-    herName: 'Tú', // Puedes cambiarlo por su nombre o apodo
-    myName: 'Yo',  // Puedes cambiarlo por tu nombre
+    siteTitle: 'Nuestro Rincón',
+    herName: 'Tú', // <-- Cambia por su nombre o apodo cariñoso
+    myName: 'Yo',  // <-- Cambia por tu nombre
     herHeightCm: 156,
     myHeightCm: 187,
+    milestoneDate: '25 · XI · 2026',
+    sealText: '1.87 × 1.56 · Desde el 25.11.2026',
     soundLabels: {
       on: 'Sonido activo',
       off: 'Silencio',
       tapHint: 'Toca para activar sonido sutil',
     },
     albumShortcutLabel: 'Álbum',
+    backToStoryLabel: 'Volver a nuestra historia',
   },
 
   palette: {
@@ -31,134 +35,177 @@ export const CONTENT = {
   },
 
   hero: {
-    eyebrow: 'CAPÍTULO 01 · LA CALMA',
-    headlineTop: 'Mi mundo suele ser',
-    headlineAccent: 'silencioso y sereno.',
+    eyebrow: 'CAPÍTULO 01 · NUESTRO RINCÓN',
+    headlineTop: 'Siempre he sido alguien',
+    headlineAccent: 'solitario y silencioso.',
     subtitle:
-      'Tranquilo, reservado, en orden. Hasta que apareció una chispa imposible de ignorar.',
-    tapPrompt: 'Toca esta frase para encender el recorrido',
+      'Acostumbrado a mi calma, a mi propio ritmo y a estar solo. Hasta que llegaste tú, y sin darme cuenta te volviste la persona que quiero tener siempre a mi lado.',
+    tapPrompt: 'Toca aquí para encender nuestra historia',
     sparkReplies: [
-      'Ahí está esa luz…',
-      'Algo empezó a cambiar por aquí.',
-      'Sigue bajando, esto recién comienza.',
+      'Con un abrazo o un beso tuyo me reinicias la vida…',
+      'Desde el 25 de noviembre todo cambió para bien.',
+      'Baja despacio, esto es solo para nosotros dos.',
     ],
-    scrollCue: 'Desliza despacio',
+    scrollCue: 'Desliza hacia nosotros',
   },
 
   contrast: {
-    eyebrow: 'CAPÍTULO 02 · LAS PROPORCIONES',
-    title: '1.87 m frente a 1.56 m',
+    eyebrow: 'CAPÍTULO 02 · 1.87 M Y 1.56 M',
+    title: 'Treinta y un centímetros de historia',
     subtitle:
-      'En papel, la matemática parece obvia. En la vida real, las leyes de la física se rinden contigo.',
+      'Yo alto, blanco y reservado; tú bajita, morenita y radiante. En cinta métrica gano yo. En la vida real, me ganas desde el primer segundo.',
     rulerMarks: [190, 180, 170, 160, 150],
     modes: {
       physical: 'Escala real (cm)',
-      presence: 'Efecto real (presencia)',
+      presence: 'Efecto real (tú)',
     },
     sliderLabelLeft: 'Cinta métrica',
     sliderLabelRight: 'Tu gravedad',
-    meLabel: '187 cm · La calma',
-    herLabel: '156 cm · La chispa',
+    meLabel: '187 cm · Tu calma',
+    herLabel: '156 cm · Mi chispa',
     differenceBadge: '31 cm de diferencia',
     states: [
       {
         maxThreshold: 33,
-        badge: 'DATO TÉCNICO',
+        badge: 'LA CINTA MÉTRICA',
         caption:
-          'Sí, te llevo 31 centímetros. Yo soy el alto tranquilo, blanco como la luna y el que alcanza los estantes de arriba.',
+          'Sí, te llevo 31 cm exactos: el tamaño perfecto para abrazarte y que tu cabeza quede justo donde late mi calma.',
       },
       {
         maxThreshold: 70,
-        badge: 'CURVATURA DE GRAVEDAD',
+        badge: 'EL EFECTO REAL',
         caption:
-          'Pero apenas sonríes, tu calidez morenita y tu energía hacen que la escala pierda todo sentido.',
+          'Pero apenas miras hacia arriba con esa sonrisa tuya y tu calidez morenita, la altura deja de importar por completo.',
       },
       {
         maxThreshold: 100,
-        badge: 'RESULTADO OFICIAL',
+        badge: 'VEREDICTO DE LOS DOS',
         caption:
-          '1.56 m con energía de diez metros: llenas todo el espacio y desnivelas la gravedad a tu favor.',
+          '1.56 m con presencia de diez metros: llenas cada habitación y desnivelas toda mi gravedad a tu favor.',
       },
     ],
   },
 
   energy: {
-    eyebrow: 'CAPÍTULO 03 · TU ENERGÍA',
-    title: 'Advertencia: alta luminosidad',
+    eyebrow: 'CAPÍTULO 03 · TU CHISPA',
+    title: 'Advertencia: peligro de sonrisa constante',
     subtitle:
-      'Tienes esa mezcla irresistible entre ternura, sonrisa imparable y un pequeño lado explosivo que hace que todo cobre vida.',
+      'Me encanta esa mezcla tan tuya: dulce, cálida, un poquito explosiva cuando te emocionas o te enojas dos segundos, y capaz de encender cualquier día.',
     buttonLabel: 'Presiona con cuidado',
-    buttonSublabel: 'Modo explosivo · activar',
-    bubbleHint: 'O revienta las chispas flotantes',
-    counterLabel: 'Chispas desatadas',
+    buttonSublabel: 'Modo explosivo · tuyo',
+    bubbleHint: 'O revienta tus chispas',
+    counterLabel: 'Chispas nuestras',
     supernovaMessage:
-      '¡Sobrecarga de encanto! Oficialmente ya iluminaste toda la pantalla.',
+      '¡Alerta máxima! Oficialmente acabas de derretir toda mi seriedad otra vez.',
     phrases: [
-      'Tu sonrisa tiene el superpoder de arreglar el día en menos de dos segundos.',
-      'Un poquito explosiva, cien por ciento inolvidable.',
-      'Contigo hasta un momento cualquiera se siente como plan favorito.',
-      'Llegas tú y automáticamente sube la temperatura del lugar.',
-      'Esa intensidad tuya es justo lo que hace que nada sea aburrido.',
-      'No sé cómo lo haces, pero haces que todo sea más cálido y fácil.',
-      '1.56 m de estatura, gigante en presencia y en corazón.',
-      'Incluso cuando te enojas dos segundos, te sigues viendo increíble.',
-      'Tienes luz propia — y se nota desde el primer instante.',
+      'Tu sonrisa me desarma incluso en mis días más serios y callados.',
+      'Ese carácter tuyo un poquito explosivo me encanta más de lo que admito.',
+      'Cuando llegas tú, el ambiente cambia de frío a cálido en un segundo.',
+      'Nadie hace que 1.56 m se sientan tan inmensos como tú.',
+      'Me encanta cómo tu piel morenita brilla todavía más cuando te ríes de verdad.',
+      'Contigo hasta no hacer nada se vuelve mi plan favorito de la semana.',
+      'Eres mi contradicción favorita: un caos bonito que me da paz.',
+      'Incluso cuando haces cara seria dos segundos, te ves demasiado bonita.',
+      'Desde aquel 25 de noviembre, tu luz se quedó viviendo en mis días.',
     ],
     bubbles: [
-      { id: 'b1', label: 'Sonrisa', x: 14, y: 16, size: 68, delay: 0 },
-      { id: 'b2', label: 'Chispa', x: 76, y: 12, size: 62, delay: 0.6 },
+      { id: 'b1', label: 'Tu sonrisa', x: 15, y: 16, size: 70, delay: 0 },
+      { id: 'b2', label: 'Chispa', x: 77, y: 12, size: 62, delay: 0.6 },
       { id: 'b3', label: 'Calidez', x: 82, y: 74, size: 70, delay: 1.1 },
-      { id: 'b4', label: 'Intensidad', x: 12, y: 72, size: 74, delay: 0.3 },
-      { id: 'b5', label: 'Magia', x: 48, y: 8, size: 56, delay: 1.5 },
+      { id: 'b4', label: 'Carácter', x: 13, y: 72, size: 72, delay: 0.3 },
+      { id: 'b5', label: '25 Nov', x: 48, y: 8, size: 60, delay: 1.5 },
     ],
   },
 
   harmony: {
-    eyebrow: 'CAPÍTULO 04 · EL EQUILIBRIO',
-    title: 'Por qué encajamos',
+    eyebrow: 'CAPÍTULO 04 · NUESTRO EQUILIBRIO',
+    title: 'Cómo encajamos tú y yo',
     subtitle:
-      'No somos iguales, y justo ahí está lo bonito: donde uno pausa, el otro ilumina.',
+      'No nos parecemos en todo, y precisamente por eso funcionamos tan bien juntos.',
     pairs: [
       {
         id: 'silence',
         index: '01',
-        calmText: 'Cuando yo guardo silencio…',
-        sparkText: '…tú llenas el espacio sin esfuerzo.',
-        note: 'El ruido bonito que nunca cansa.',
+        calmText: 'Soy una persona muy solitaria, acostumbrada a su silencio…',
+        sparkText: '…pero contigo es distinto: quiero que siempre estés a mi lado.',
+        note: 'La única compañía que nunca me sobra.',
       },
       {
         id: 'intensity',
         index: '02',
-        calmText: 'Cuando el mundo se acelera y todo se vuelve intenso…',
-        sparkText: '…aquí tienes un ancla tranquila para respirar.',
-        note: 'Tu calma segura en medio del impulso.',
+        calmText: 'Cuando el día pesa o todo se acelera demasiado…',
+        sparkText: '…basta un abrazo o un beso tuyo para reiniciarme la vida.',
+        note: 'Es increíble cómo logras eso en un segundo.',
       },
       {
         id: 'contrast-tone',
         index: '03',
-        calmText: 'Un contraste que se nota a primera vista: piel clara, calma y 1.87 m…',
-        sparkText: '…junto a tu piel morenita, tu calidez y tus 1.56 m llenos de sol.',
-        note: 'Como la luna y el atardecer en el mismo cielo.',
+        calmText: 'Piel clara, mirada seria y 1.87 m de serenidad…',
+        sparkText: '…junto a tu piel morenita, tu brillo y tus 1.56 m de sol.',
+        note: 'Un contraste que parece sacado de un cuento.',
       },
       {
-        id: 'fusion',
+        id: 'kiss-memory',
         index: '04',
-        calmText: 'La serenidad del cielo nocturno…',
-        sparkText: '…y la calidez de una luz que nunca se apaga.',
-        note: 'Dos ritmos distintos en la misma melodía.',
+        calmText: 'El 25 de noviembre de 2026 entendí algo simple…',
+        sparkText: '…que mi paz tiene tu nombre y tu sonrisa.',
+        note: 'El inicio oficial de nuestro álbum.',
+      },
+    ],
+  },
+
+  secretNotes: {
+    eyebrow: 'CAPÍTULO 05 · PEQUEÑAS ESCENAS NUESTRAS',
+    title: 'Cosas que pienso cuando estamos juntos',
+    subtitle:
+      'Toca cada sobre para abrir una nota escrita solo para ti.',
+    openHint: 'Toca para abrir',
+    openedLabel: 'Leída ♥',
+    notes: [
+      {
+        id: 'hug',
+        tag: 'NOTA 01 · EL REINICIO',
+        title: 'Cuando un abrazo o un beso me reinicia la vida',
+        preview: 'Lo que logras con esos 31 cm…',
+        body:
+          'No exagero cuando te digo que es increíble cómo un solo abrazo tuyo —donde cabes entera contra mi pecho— o un beso tuyo simplemente me reinicia la vida. Todo el cansancio y el ruido desaparecen en segundos.',
+      },
+      {
+        id: 'heartbeat',
+        tag: 'NOTA 02 · A 100 POR MINUTO',
+        title: 'Lo que pasa cada vez que te voy a ver',
+        preview: 'Aunque por fuera me vea muy tranquilo…',
+        body:
+          'Puedo verme serio, callado y en calma, pero la verdad es que cada vez que sé que te voy a ver el corazón se me pone a 100. Me haces sentir una emoción que hace mucho no sentía.',
+      },
+      {
+        id: 'solitude',
+        tag: 'NOTA 03 · MI SOLEDAD CONTIGO',
+        title: 'Siempre fui muy solitario, hasta ti',
+        preview: 'Algo muy honesto que quería decirte…',
+        body:
+          'Siempre he sido alguien muy solitario y reservado, pero últimamente te has vuelto alguien demasiado especial en mi vida. Me siento tan bien contigo que de verdad quiero que siempre estés a mi lado.',
+      },
+      {
+        id: 'nov25',
+        tag: 'NOTA 04 · 25 DE NOVIEMBRE DE 2026',
+        title: 'Nuestro primer beso',
+        preview: 'La fecha que abrió nuestro álbum…',
+        body:
+          'Ese instante cambió todo. No fue solo un momento bonito: fue la certeza de lo bien que me siento contigo y de que, sin dudarlo, quiero que seas tú.',
       },
     ],
   },
 
   deck: {
-    eyebrow: 'CAPÍTULO 05 · PEQUEÑAS RAZONES',
-    title: 'Detalles que me encantan de ti',
-    subtitle: 'Desliza cada carta hacia la izquierda o derecha.',
-    dragHint: 'Arrastra la carta ← o →',
-    finishedTitle: 'Y eso es solo el comienzo…',
+    eyebrow: 'CAPÍTULO 06 · RAZONES QUE SON SOLO TUYAS',
+    title: 'Pequeños detalles que me encantan de ti',
+    subtitle: 'Desliza cada tarjeta con el dedo hacia la izquierda o derecha.',
+    dragHint: 'Desliza ← o →',
+    finishedTitle: 'Y todavía faltan mil razones más…',
     finishedSubtitle:
-      'Quedan mil detalles más que prefiero seguir descubriendo contigo.',
-    resetButton: 'Volver a mezclar el mazo',
+      'Pero las mejores prefiero decírtelas de frente, mirándote de cerca.',
+    resetButton: 'Volver a mezclar nuestras cartas',
     cards: [
       {
         id: 'c1',
@@ -166,7 +213,7 @@ export const CONTENT = {
         tag: 'TU SONRISA',
         icon: 'Sun',
         phrase:
-          'La forma en que sonríes tan natural que contagias buen humor sin siquiera intentarlo.',
+          'Cómo sonríes tan natural que me cambias el ánimo sin siquiera darte cuenta.',
         gradient: 'from-[#FF9A76] via-[#FF7D6B] to-[#F4729A]',
         accentText: '#FFF6EB',
         paperTint: '#FFF8F0',
@@ -177,9 +224,9 @@ export const CONTENT = {
         tag: 'TU CALIDEZ',
         icon: 'Sparkles',
         phrase:
-          'Cómo conviertes cualquier conversación sencilla en el mejor rato del día.',
-        gradient: 'from-[#F6C46D] via-[#FFAD85] to-[#FF8A65]',
-        accentText: '#2A1812',
+          'El brillo cálido de tu piel morenita y esa energía que ilumina cualquier sitio.',
+        gradient: 'from-[#F6C46D] via-[#D9825B] to-[#A65442]',
+        accentText: '#FFF6EB',
         paperTint: '#FFF9EE',
       },
       {
@@ -188,7 +235,7 @@ export const CONTENT = {
         tag: 'TU LADO EXPLOSIVO',
         icon: 'Flame',
         phrase:
-          'Esa chispa intensa y auténtica que te hace sentir todo con el corazón completo.',
+          'Esa intensidad bonita que hace que nunca exista un minuto aburrido contigo.',
         gradient: 'from-[#FF7D6B] via-[#F25F7B] to-[#C84B78]',
         accentText: '#FFF6EB',
         paperTint: '#FFF4F2',
@@ -196,10 +243,10 @@ export const CONTENT = {
       {
         id: 'c4',
         number: '04',
-        tag: 'TU PRESENCIA',
+        tag: 'TUS 1.56 M',
         icon: 'Heart',
         phrase:
-          'Que con 1.56 m logres hacerte notar más que nadie en cualquier lugar al que llegues.',
+          'Que siendo bajita tengas una presencia capaz de llenar todo mi mundo de 1.87 m.',
         gradient: 'from-[#F7A8B8] via-[#FF9980] to-[#F6C46D]',
         accentText: '#2A1812',
         paperTint: '#FFF6F4',
@@ -210,7 +257,7 @@ export const CONTENT = {
         tag: 'TU MIRADA',
         icon: 'Star',
         phrase:
-          'Ese brillo en tus ojos cuando hablas de algo que te emociona de verdad.',
+          'Cuando me miras hacia arriba con esa chispita cómplice que me derrite al instante.',
         gradient: 'from-[#F9B872] via-[#F28482] to-[#B56576]',
         accentText: '#FFF6EB',
         paperTint: '#FFF7EE',
@@ -218,10 +265,10 @@ export const CONTENT = {
       {
         id: 'c6',
         number: '06',
-        tag: 'NUESTRO CONTRASTE',
+        tag: 'NOSOTROS DOS',
         icon: 'Compass',
         phrase:
-          'Lo bien que se siente ser tu calma mientras tú eres mi dosis favorita de alegría.',
+          'Lo bien que se siente ser tu calma mientras tú eres mi alegría favorita.',
         gradient: 'from-[#3B4D7A] via-[#9E6B7B] to-[#F6B472]',
         accentText: '#FFF6EB',
         paperTint: '#F8F5F0',
@@ -230,95 +277,352 @@ export const CONTENT = {
   },
 
   stories: {
-    eyebrow: 'CAPÍTULO 06 · NUESTROS CUENTOS',
-    title: 'Historias que nos recuerdan a nosotros',
+    eyebrow: 'CAPÍTULO 07 · NUESTROS CUENTOS',
+    title: 'La ruleta de nuestras historias',
     subtitle:
-      'Como en los mejores cuentos, la magia aparece cuando dos mundos que parecen opuestos se encuentran.',
-    tapHint: 'Toca cada cuento para leerlo',
+      'Gira la ruleta o elige cualquiera de los cuatro cuentos y ábrelo para leerlo completo con su melodía suave de fondo.',
+    spinButton: 'Girar ruleta',
+    spinningLabel: 'Girando…',
+    readFullButton: 'Leer cuento completo',
+    musicHint: 'Con melodía suave al abrir el cuento',
+    versionLabel: 'En nuestra versión',
     items: [
+      {
+        id: 'bella-bestia',
+        shortLabel: 'Bella y Bestia',
+        wheelShort: 'Bella & Bestia',
+        origin: 'CUENTO CLÁSICO · LA ROSA ENCANTADA',
+        title: 'La Bella y la Bestia',
+        musicTitle: 'Vals del Salón · Caja de música',
+        emblem: 'beast-rose',
+        quote:
+          '“No hacía falta cambiar quiénes eran; solo hacía falta alguien capaz de ver el corazón detrás de la calma seria.”',
+        himTrait: 'Él (1.87 m · solitario, alto y reservado por fuera, noble y tranquilo por dentro)',
+        herTrait: 'Ella (1.56 m · morenita, cálida, valiente y capaz de ablandar cualquier coraza)',
+        summary:
+          'Un castillo en silencio, alguien acostumbrado a estar solo… y la llegada de la única persona capaz de volver a encenderlo todo.',
+        fullStory: [
+          'Había una vez un lugar silencioso, ordenado y enorme donde él vivía acostumbrado a su soledad. Para quienes lo veían desde lejos, parecía demasiado alto, serio y difícil de descifrar: alguien de pocas palabras que guardaba todo detrás de una calma firme.',
+          'Durante mucho tiempo pensó que estar solo era simplemente su forma de existir. No le incomodaba el silencio; lo conocía bien. Lo que no imaginaba era que un día llegaría alguien capaz de cambiar por completo el aire de cada habitación sin pedir permiso.',
+          'Ella era todo lo contrario a la penumbra del castillo: pequeña en estatura con sus 1.56 m, de piel morenita luminosa, sonrisa imparable y un carácter valiente y un poquito explosivo que no se intimidaba ante nada.',
+          'Lo mágico no ocurrió con un hechizo ruidoso, sino en los detalles pequeños: en cómo ella miraba más allá de su seriedad, en cómo su risa llenaba los pasillos callados y en cómo un solo abrazo suyo lograba reiniciarlo todo.',
+          'Al final, la historia nunca trató de cambiar quién era él ni de apagar la chispa de ella. Trató de descubrir que, incluso para alguien acostumbrado a la soledad, llega una persona con la que el corazón se pone a 100 y el silencio se vuelve hogar.',
+          'Contigo entendí este cuento de verdad: me siento tan bien a tu lado que ya no quiero el castillo en silencio… quiero que seas tú.',
+        ],
+        footerLine: 'Tu luz convirtiendo mi soledad en hogar.',
+      },
       {
         id: 'sol-luna',
         shortLabel: 'Sol y Luna',
-        origin: 'LEYENDA CLÁSICA',
+        wheelShort: 'Sol y Luna',
+        origin: 'LEYENDA DEL ECLIPSE',
         title: 'El Sol y la Luna',
+        musicTitle: 'Nocturno del Eclipse · Piano suave',
         emblem: 'eclipse',
-        himTrait: 'Luna · 1.87 m · claro y sereno',
-        herTrait: 'Sol · 1.56 m · piel canela y radiante',
-        excerpt:
-          'Cuentan que la Luna —alta, blanca y silenciosa— y el Sol —cálido, dorado y de brillo imposible de apagar— parecían hechos para horarios distintos. Pero cuando coinciden en el mismo instante, crean el eclipse más bonito del cielo.',
-        footerLine: 'Tu luz morenita y cálida frente a mi calma nocturna.',
+        quote:
+          '“Dos tonos distintos en el mismo cielo que, al encontrarse, detienen a todo el mundo para mirarlos.”',
+        himTrait: 'La Luna · 1.87 m · piel clara, serena, silenciosa y constante',
+        herTrait: 'El Sol · 1.56 m · piel morenita, cálida, dorada y radiante',
+        summary:
+          'La leyenda de cómo la calma clara de la luna y el calor dorado del sol crean el instante más bonito del cielo cuando coinciden.',
+        fullStory: [
+          'Cuenta una vieja leyenda que, desde el principio del tiempo, la Luna y el Sol caminaban por rutas distintas. La Luna era alta, clara, silenciosa y serena; acostumbrada a observar el mundo con calma desde la noche.',
+          'El Sol, en cambio, llevaba en la piel el calor del mediodía: un brillo canela y dorado imposible de ignorar, capaz de entibiar hasta el día más frío apenas aparecía en el horizonte.',
+          'Todos aseguraban que eran demasiado distintos para compartir el mismo cielo: uno era pausa y quietud; la otra era energía, chispa y movimiento vivo.',
+          'Pero el universo guardaba un secreto para ellos: los eclipses. Esos instantes exactos donde la Luna y el Sol dejan de mirarse desde lejos, se acercan hasta rozarse y hacen que el mundo entero levante la mirada.',
+          'En ese abrazo breve el frío se vuelve tibio, el brillo no quema sino que abraza, y los 31 centímetros entre lo alto del cielo nocturno y la calidez solar desaparecen por completo.',
+          'Así se siente estar contigo: mi calma blanca y tranquila abrazando tu luz morenita y cálida, exactamente en el lugar donde pertenecemos.',
+        ],
+        footerLine: 'Mi calma lunar abrazando tu calidez solar.',
       },
       {
         id: 'milo-kida',
         shortLabel: 'Milo & Kida',
-        origin: 'CUENTO DE AVENTURA · ATLANTIS',
+        wheelShort: 'Milo & Kida',
+        origin: 'AVENTURA · ATLANTIS',
         title: 'Milo y Kida',
+        musicTitle: 'Cristal de Atlantis · Arpa celeste',
         emblem: 'crystal',
-        himTrait: 'Alto, blanco, reservado y observador',
-        herTrait: 'Morenita, magnética, intensa y luminosa',
-        excerpt:
-          'Uno viene de un mundo tranquilo, serio y lleno de calma; la otra tiene la energía viva, la piel bañada de sol y una chispa capaz de despertar una ciudad entera. Nadie imaginaba un dúo mejor.',
-        footerLine: 'Diferentes por fuera, exactamente compatibles por dentro.',
+        quote:
+          '“Uno trae la calma y la mente serena; la otra trae la chispa que despierta toda la magia.”',
+        himTrait: 'Él · alto, blanco, tranquilo, observador y de pocas palabras',
+        herTrait: 'Ella · bajita, morenita, intensa, magnética y con luz propia',
+        summary:
+          'Dos mundos distintos que encajan desde la primera mirada: serenidad observadora frente a energía magnética y luz viva.',
+        fullStory: [
+          'Milo venía de un mundo quieto, lleno de libros, pensamientos ordenados y silencios largos. Era alto, claro, tranquilo y acostumbrado a pasar desapercibido mientras observaba todo con cuidado.',
+          'Kida pertenecía a otro ritmo: morenita, vibrante, segura, intensa y dueña de una luz propia tan fuerte que parecía conectada con el corazón mismo de su ciudad.',
+          'Cuando sus caminos se cruzaron, nadie habría apostado a que dos personalidades tan diferentes encajarían tan rápido. Sin embargo, bastaron unas cuantas miradas para notar que se complementaban sin esfuerzo.',
+          'Él la escuchaba con admiración genuina, sin intentar apagar nunca su carácter ni su intensidad; ella lo sacaba de su rutina solitaria, acelerándole el pulso y recordándole lo bonito que es sentir algo real.',
+          'Juntos descubrieron que la verdadera magia no estaba escondida en un cristal lejano, sino en esa complicidad exacta entre alguien que da calma y alguien que da vida.',
+          'Cada vez que pienso en nosotros dos —mi calma reservada y tu energía arrolladora— siento que tenemos exactamente esa misma química.',
+        ],
+        footerLine: 'El contraste más bonito que pudo coincidir.',
       },
       {
         id: 'principito-rosa',
         shortLabel: 'La Rosa',
-        origin: 'EL PRINCIPITO',
+        wheelShort: 'La Rosa',
+        origin: 'EL PRINCIPITO · SAINT-EXUPÉRY',
         title: 'El Guardián y su Rosa',
+        musicTitle: 'Vals de la Rosa · Caja de música',
         emblem: 'rose',
-        himTrait: 'Paciencia, calma y cuidado constante',
-        herTrait: 'Pequeña, orgullosa, única y chispeante',
-        excerpt:
-          'En el cuento, la rosa era pequeña, coqueta y un poquito explosiva, pero bastaba escucharla para entender por qué era distinta a todas las demás del universo. Y quien la cuida con serenidad descubre que vale cada segundo.',
-        footerLine: 'Lo que te hace intensa también te hace irrepetible.',
+        quote:
+          '“Es el tiempo que pasas con tu rosa lo que la vuelve única en todo el universo.”',
+        himTrait: 'Quien escucha con paciencia, cuida en silencio y se queda',
+        herTrait: 'Pequeña, orgullosa, un poquito explosiva e irrepetible',
+        summary:
+          'Una rosa diminuta, auténtica y un poquito explosiva que le enseña a un alma solitaria por qué vale la pena cuidar a alguien.',
+        fullStory: [
+          'En un planeta pequeño vivía alguien muy acostumbrado a estar solo, mirando atardeceres en silencio. Hasta que una mañana nació una rosa distinta a todo lo que había visto antes.',
+          'No era una flor silenciosa ni dócil: era coqueta, orgullosa, un poquito explosiva a ratos y completamente transparente con lo que sentía. Decía lo que pensaba y se notaba a kilómetros cuando algo le emocionaba o le molestaba dos segundos.',
+          'Al principio él no siempre entendía sus pequeños impulsos, pero con el tiempo comprendió algo hermoso: que sus cuatro espinas diminutas solo eran su forma tierna de proteger un corazón inmenso.',
+          'Un día miró un jardín entero con miles de flores parecidas y se dio cuenta de la verdad más simple del universo: ninguna de ellas tenía su risa, ni su calidez, ni la forma en que un solo instante a su lado le reiniciaba la vida.',
+          'Porque lo que hace única a alguien no es que sea perfecta ni callada, sino el cariño real que crece cada vez que eliges quedarte a cuidarla.',
+          'Así te volviste para mí: única entre millones, un poquito explosiva y completamente irremplazable.',
+        ],
+        footerLine: 'Un poquito explosiva, cien por ciento irrepetible.',
       },
     ],
   },
 
-  album: {
-    eyebrow: 'CAPÍTULO 07 · NUESTRO ÁLBUM',
-    title: 'Momentos que guardaremos aquí',
+  games: {
+    eyebrow: 'CAPÍTULO 08 · ZONA DE JUEGOS PARA LOS DOS',
+    title: 'Tres mini-juegos nuestros',
     subtitle:
-      'Un pequeño diario vivo que empieza hoy e irá sumando nuestras fotos, lugares y fechas más importantes con el tiempo.',
-    photoPlaceholderLabel: 'Espacio reservado para nuestra foto',
-    photoPlaceholderHint: 'Próximamente aquí irá este recuerdo',
-    upcomingCard: {
-      badge: 'PRÓXIMO RECUERDO',
-      title: 'Espacio para lo que viene…',
-      description:
-        'Cada aventura, cada risa y cada lugar especial tendrá su propia página en este álbum.',
-      location: 'Por descubrir juntos',
-      tapMessage: 'Quedan muchísimas fotos bonitas por tomarnos todavía ✨',
+      'Porque este rincón también es para reírnos juntos desde el teléfono.',
+    tabs: [
+      { id: 'who', label: '¿Quién es?' },
+      { id: 'sparks', label: 'Chispas' },
+      { id: 'wheel', label: 'Vales' },
+    ],
+    whoGame: {
+      intro: 'Responde rápido y con total honestidad:',
+      himButton: 'Él (1.87 m)',
+      herButton: 'Ella (1.56 m)',
+      restartLabel: 'Jugar de nuevo',
+      finishTitle: 'Nivel de complicidad: 100%',
+      finishBody:
+        'No importa quién gane cada pregunta: al final siempre ganamos los dos.',
+      questions: [
+        {
+          id: 'q1',
+          prompt: '¿Quién se enoja más rápido… pero se le pasa en 2 segundos si lo miran bonito?',
+          reactions: {
+            her: 'Culpable confirmada 😂 y aun así te ves demasiado tierna.',
+            him: '¿Yo?! Si yo soy la pura calma… bueno, a veces un 1% 😅',
+          },
+        },
+        {
+          id: 'q2',
+          prompt: '¿Quién se queda callado observando al otro con sonrisa boba?',
+          reactions: {
+            him: 'Totalmente yo. Es imposible no quedarme mirándote.',
+            her: 'Aww, me encanta saber que también me espías así ✨',
+          },
+        },
+        {
+          id: 'q3',
+          prompt: '¿Quién tiene que ponerse de puntitas para robar un beso sorpresa?',
+          reactions: {
+            her: '1.56 m estratégicos: siempre me inclino feliz para ponértelo fácil ♥',
+            him: 'Jajaja jamás, aunque me agacho las veces que haga falta.',
+          },
+        },
+        {
+          id: 'q4',
+          prompt: '¿Quién ilumina cualquier lugar apenas entra y sonríe?',
+          reactions: {
+            her: 'Sin discusión alguna: tu energía morenita gana por goleada ☀️',
+            him: 'Qué linda… pero ambos sabemos que el brillo aquí eres tú.',
+          },
+        },
+        {
+          id: 'q5',
+          prompt: '¿Quién recuerda con más cariño ese 25 de noviembre de 2026?',
+          reactions: {
+            her: 'Empate oficial: ninguno de los dos lo va a olvidar nunca ✨',
+            him: 'Empate oficial: lo tengo guardado en la primera página del álbum ♥',
+          },
+        },
+      ],
     },
+    sparksGame: {
+      title: 'Atrapa tus chispas',
+      subtitle:
+        'Tienes 15 segundos para tocar todas las chispas doradas que aparezcan en mi calma.',
+      startLabel: 'Empezar reto (15s)',
+      retryLabel: 'Superar mi récord',
+      timeLabel: 'Tiempo',
+      scoreLabel: 'Chispas',
+      bestLabel: 'Récord',
+      ranks: [
+        { min: 0, title: 'Chispa tranquila ✨', note: 'Calentando motores… intenta otra ronda.' },
+        { min: 8, title: 'Sonrisa imparable ☀️', note: '¡Rápida y luminosa, justo como tú!' },
+        { min: 15, title: 'Modo Supernova 🔥', note: 'Oficialmente encendiste toda mi galaxia.' },
+      ],
+    },
+    wheelGame: {
+      title: 'Ruleta de vales para los dos',
+      subtitle:
+        'Gira para sacar un vale real que puedes cobrarme cuando quieras.',
+      spinLabel: 'Girar vale',
+      spinningLabel: 'Eligiendo…',
+      redeemNote: 'Toma captura de pantalla para cobrarlo cuando quieras ♥',
+      vouchers: [
+        {
+          id: 'v1',
+          code: 'VALE #01',
+          title: 'Un beso largo sin prisa',
+          detail: 'Válido en cualquier momento, con repetición obligatoria.',
+        },
+        {
+          id: 'v2',
+          code: 'VALE #02',
+          title: 'Abrazo donde cabes entera',
+          detail: 'Mínimo 30 segundos sin soltarnos, especialidad 1.87 × 1.56.',
+        },
+        {
+          id: 'v3',
+          code: 'VALE #03',
+          title: 'Foto nueva para nuestro álbum',
+          detail: 'Buscamos un lugar bonito y estrenamos una página nueva del álbum.',
+        },
+        {
+          id: 'v4',
+          code: 'VALE #04',
+          title: 'Tu postre o antojo favorito',
+          detail: 'Invito yo y tú eliges todo sin discutir.',
+        },
+        {
+          id: 'v5',
+          code: 'VALE #05',
+          title: 'Cita sorpresa planeada por mí',
+          detail: 'Solo dime el día y prepárate para sonreír.',
+        },
+        {
+          id: 'v6',
+          code: 'VALE #06',
+          title: 'Tarde de calma y películas',
+          detail: 'Cero distracciones, tu elección de peli (¿La Bella y la Bestia?).',
+        },
+      ],
+    },
+  },
+
+  album: {
+    coverEyebrow: 'EDICIÓN ÚNICA · NUESTRA HISTORIA',
+    coverTitle: 'Nuestro Álbum',
+    coverSubtitle: 'Recuerdos, fechas y lugares que queremos guardar para siempre.',
+    coverDate: 'Desde el 25 · XI · 2026',
+    openButton: 'Abrir el álbum',
+    closeButton: 'Cerrar portada',
+    swipeHint: 'Desliza la hoja o usa las flechas',
+    emptyPageTitle: 'Hoja reservada para lo que viene',
+    emptyPageNote:
+      'Este álbum apenas empieza. Con el tiempo iremos pegando aquí nuevas fotos, fechas y lugares nuestros.',
+    photoPlaceholderLabel: 'Espacio reservado para nuestra foto',
+    photoPlaceholderHint: 'Guarda la foto en public/fotos/ para pegarla aquí',
     /**
-     * AGREGA NUEVOS MOMENTOS AQUÍ:
-     * Copia un objeto y cambia `id`, `date`, `dateStamp`, `title`, `location`,
-     * `description` e `image` (ej: './fotos/primer-beso.jpg').
+     * AGREGA O EDITA LAS HOJAS DEL ÁLBUM AQUÍ:
+     * 1. Guarda la foto en public/fotos/ (ej: public/fotos/primer-beso.jpg)
+     * 2. Cambia `image: null` por `image: './fotos/primer-beso.jpg'`
+     * 3. Cambia `isExample: true` a `false` cuando ya sea un recuerdo real.
      */
     moments: [
       {
         id: 'primer-beso',
-        chapter: 'RECUERDO 01',
+        romanPage: 'I',
+        isPrimary: true,
+        isExample: false,
+        stampLabel: 'RECUERDO PRINCIPAL ★',
         date: '25 de noviembre de 2026',
-        dateStamp: '25 · 11 · 2026',
+        dateStamp: '25 NOV 2026',
         title: 'Nuestro primer beso',
-        location: 'Nuestro lugar especial', // <-- Edita aquí el lugar exacto donde estuvieron
+        location: 'Nuestro lugar especial', // <-- Escribe aquí el lugar exacto
         description:
-          'El instante en que los 31 centímetros de diferencia desaparecieron por completo y empezó oficialmente nuestra historia favorita.',
-        image: null, // <-- Cuando tengas la foto: ponla en public/fotos/primer-beso.jpg y cambia esto a './fotos/primer-beso.jpg'
-        accentGradient: 'from-[#2A1B2E] via-[#59293A] to-[#C86D5C]',
+          'El instante en que los 31 centímetros desaparecieron por completo, el ruido del mundo se apagó y sentí cómo un solo beso tuyo me reiniciaba la vida entera.',
+        handwrittenNote: '“Aquí empezó nuestro mejor capítulo.”',
+        image: null, // <-- Ej: './fotos/primer-beso.jpg'
+        tint: 'from-[#3B1F22] via-[#6D323A] to-[#B86A54]',
+      },
+      {
+        id: 'ejemplo-primera-foto',
+        romanPage: 'II',
+        isPrimary: false,
+        isExample: true,
+        stampLabel: 'EJEMPLO · EDITABLE',
+        date: 'Fecha por escribir',
+        dateStamp: 'PRÓXIMA CITA',
+        title: 'Nuestra primera foto aquí',
+        location: 'El lugar de nuestra próxima salida',
+        description:
+          'Ejemplo de cómo se verá nuestra primera fotografía pegada en el álbum: tus 1.56 m abrazados a mis 1.87 m y esa sonrisa tuya que ilumina todo.',
+        handwrittenNote: '“Para recordar siempre cómo nos reímos ese día.”',
+        image: null,
+        tint: 'from-[#2A2334] via-[#4D3847] to-[#996B58]',
+      },
+      {
+        id: 'ejemplo-tarde-calma',
+        romanPage: 'III',
+        isPrimary: false,
+        isExample: true,
+        stampLabel: 'EJEMPLO · EDITABLE',
+        date: 'Una tarde cualquiera',
+        dateStamp: 'TARDE JUNTOS',
+        title: 'Un abrazo que reinicia el día',
+        location: 'Nuestro rincón de café o paseo',
+        description:
+          'Porque los momentos más importantes no siempre necesitan una ocasión grande: a veces basta una tarde tranquila contigo para sentir que no falta nada.',
+        handwrittenNote: '“Mi lugar favorito siempre es a tu lado.”',
+        image: null,
+        tint: 'from-[#1F2735] via-[#3F3E4E] to-[#8C6D58]',
+      },
+      {
+        id: 'ejemplo-viaje',
+        romanPage: 'IV',
+        isPrimary: false,
+        isExample: true,
+        stampLabel: 'EJEMPLO · EDITABLE',
+        date: 'Capítulo por vivir',
+        dateStamp: 'AVENTURA',
+        title: 'Nuestro próximo escape juntos',
+        location: 'Destino por descubrir',
+        description:
+          'Un espacio guardado desde hoy para el primer viaje o escapada que hagamos juntos, con una foto que nos haga sonreír años después.',
+        handwrittenNote: '“Donde sea, pero contigo.”',
+        image: null,
+        tint: 'from-[#2E221D] via-[#5C4030] to-[#A67856]',
       },
     ],
   },
 
+  heartbeat: {
+    eyebrow: 'CAPÍTULO 09 · SIN FILTROS',
+    title: 'Lo que pasa cuando te voy a ver',
+    subtitle:
+      'Por fuera me veo sereno y callado. Toca el corazón para ver cómo se pone de verdad cuando sé que estás cerca.',
+    calmStatus: 'EN MI SILENCIO HABITUAL',
+    excitedStatus: 'CADA VEZ QUE TE VOY A VER',
+    calmBpm: 62,
+    peakBpm: 100,
+    buttonCalm: 'Cuando sé que te voy a ver',
+    buttonPeak: 'Sentir otro latido',
+    resetHint: 'Un abrazo o un beso tuyo me reinicia la vida entera.',
+    confessionLead: 'Te digo algo completamente honesto:',
+    confessionBody:
+      'Siempre he sido una persona muy solitaria, pero últimamente te has vuelto alguien demasiado especial en mi vida. Me siento muy bien contigo, me reinicias el mundo con un abrazo o un beso… y quiero que siempre estés a mi lado.',
+    confessionClosing: 'Quiero que seas tú.',
+  },
+
   climax: {
-    eyebrow: 'FINAL · UN PEQUEÑO RECORDATORIO',
+    eyebrow: 'FINAL · LO QUE QUIERO',
     lines: [
-      'Este rincón apenas comienza,',
-      'pero quería decirte algo sencillo desde ya:',
-      'me encanta la luz que traes a mis días.',
+      'Soy alguien tranquilo y de pocas palabras,',
+      'pero contigo lo tengo completamente claro:',
+      'me siento increíble a tu lado… y quiero que seas tú.',
     ],
-    question: 'Pregunta honesta antes de cerrar…',
+    question: 'Pregunta honesta antes de abrir nuestro álbum…',
     acceptLabel: 'Sí, me sacaste una sonrisa',
     shyLabels: [
       'Mmm, todavía no',
@@ -327,10 +631,11 @@ export const CONTENT = {
       'Sabes que sí sonreíste',
       'Está bien, sí sonreí ✨',
     ],
-    confirmedBadge: 'MISIÓN CUMPLIDA',
-    confirmedTitle: 'Esa sonrisa vale todo.',
+    confirmedBadge: 'QUIERO QUE SEAS TÚ',
+    confirmedTitle: 'Esa sonrisa me reinicia la vida.',
     confirmedBody:
-      'Gracias por ser esa energía bonita que ilumina mi calma. Cuando quieras volver a leerlo —o ver crecer nuestro álbum—, este rincón sigue siendo tuyo.',
+      'Gracias por volverte alguien tan especial para mí y por hacer que mi corazón se ponga a 100 cada vez que te veo. Ahora entra a ver nuestro álbum antiguo.',
+    openAlbumCta: 'Abrir Nuestro Álbum Antiguo',
     replayConfettiLabel: 'Más chispas',
     backToTopLabel: 'Volver al inicio',
   },

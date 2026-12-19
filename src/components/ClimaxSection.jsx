@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { ArrowUp, Heart, Sparkles } from 'lucide-react';
+import { ArrowUp, BookImage, Heart, Sparkles } from 'lucide-react';
 import { CONTENT } from '../data/content';
 
 // Desplazamientos seguros para móvil (nunca se sale de la pantalla)
@@ -13,7 +13,7 @@ const SHY_OFFSETS = [
   { x: 0, y: 0 },
 ];
 
-export function ClimaxSection({ sfx }) {
+export function ClimaxSection({ sfx, onOpenAlbum }) {
   const { climax, palette } = CONTENT;
   const [shyStep, setShyStep] = useState(0);
   const [accepted, setAccepted] = useState(false);
@@ -194,30 +194,48 @@ export function ClimaxSection({ sfx }) {
                 {climax.confirmedBody}
               </p>
 
-              <div className="mt-8 flex items-center justify-center gap-3">
-                <motion.button
-                  type="button"
-                  onClick={() => {
-                    sfx.playSparkle();
-                    sfx.vibrate(15);
-                    fireClimaxConfetti();
-                  }}
-                  whileTap={{ scale: 0.94 }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-warm-gold/40 bg-warm-gold/15 px-4 py-2.5 text-xs font-semibold text-warm-gold hover:bg-warm-gold/25 transition-colors"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {climax.replayConfettiLabel}
-                </motion.button>
+              <div className="mt-7 flex flex-col items-center gap-3">
+                {onOpenAlbum && (
+                  <motion.button
+                    type="button"
+                    onClick={() => {
+                      sfx.playSoftPop(1.12);
+                      sfx.vibrate(14);
+                      onOpenAlbum();
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AF6A] via-warm-peach to-warm-coral px-5 py-3.5 text-xs font-semibold text-midnight-950 shadow-[0_12px_32px_rgba(246,196,109,0.3)]"
+                  >
+                    <BookImage className="h-4 w-4" />
+                    {climax.openAlbumCta}
+                  </motion.button>
+                )}
 
-                <motion.button
-                  type="button"
-                  onClick={scrollToTop}
-                  whileTap={{ scale: 0.94 }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
-                >
-                  <ArrowUp className="h-3.5 w-3.5" />
-                  {climax.backToTopLabel}
-                </motion.button>
+                <div className="flex items-center justify-center gap-3">
+                  <motion.button
+                    type="button"
+                    onClick={() => {
+                      sfx.playSparkle();
+                      sfx.vibrate(15);
+                      fireClimaxConfetti();
+                    }}
+                    whileTap={{ scale: 0.94 }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-warm-gold/40 bg-warm-gold/15 px-4 py-2.5 text-xs font-semibold text-warm-gold hover:bg-warm-gold/25 transition-colors"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {climax.replayConfettiLabel}
+                  </motion.button>
+
+                  <motion.button
+                    type="button"
+                    onClick={scrollToTop}
+                    whileTap={{ scale: 0.94 }}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                    {climax.backToTopLabel}
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           )}

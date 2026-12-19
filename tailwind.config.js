@@ -7,6 +7,7 @@ export default {
         serif: ['"Fraunces"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        hand: ['"Caveat"', 'cursive'],
       },
       colors: {
         midnight: {
