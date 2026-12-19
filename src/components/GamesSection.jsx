@@ -135,10 +135,11 @@ function WhoGame({ sfx }) {
               type="button"
               onClick={() => handleVote('him')}
               whileTap={{ scale: 0.95 }}
-              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${selectedChoice === 'him'
+              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${
+                selectedChoice === 'him'
                   ? 'border-slate-300 bg-slate-200 text-midnight-950'
                   : 'border-slate-500/40 bg-slate-800/70 text-slate-200 hover:border-slate-300/60'
-                }`}
+              }`}
             >
               {whoGame.himButton}
             </motion.button>
@@ -147,10 +148,11 @@ function WhoGame({ sfx }) {
               type="button"
               onClick={() => handleVote('her')}
               whileTap={{ scale: 0.95 }}
-              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${selectedChoice === 'her'
+              className={`rounded-2xl border px-3 py-3.5 text-xs font-semibold transition-colors ${
+                selectedChoice === 'her'
                   ? 'border-warm-gold bg-gradient-to-r from-warm-gold to-warm-coral text-midnight-950'
                   : 'border-warm-gold/35 bg-warm-coral/15 text-warm-cream hover:border-warm-gold/70'
-                }`}
+              }`}
             >
               {whoGame.herButton}
             </motion.button>
@@ -362,18 +364,20 @@ function MemoryCoupleGame({ sfx }) {
                     transform: 'rotateY(180deg)',
                     backfaceVisibility: 'hidden',
                   }}
-                  className={`absolute inset-0 flex flex-col items-center justify-center rounded-2xl border px-1.5 text-center transition-colors ${isMatched
+                  className={`absolute inset-0 flex flex-col items-center justify-center rounded-2xl border px-1.5 text-center transition-colors ${
+                    isMatched
                       ? 'border-warm-gold/70 bg-gradient-to-br from-warm-gold/25 via-warm-coral/20 to-[#2A1924] shadow-[0_0_18px_rgba(246,196,109,0.25)]'
                       : 'border-warm-peach/45 bg-gradient-to-br from-[#241B2D] to-[#1A1524]'
-                    }`}
+                  }`}
                 >
                   <Icon
-                    className={`h-4 w-4 ${isBlueHeart
+                    className={`h-4 w-4 ${
+                      isBlueHeart
                         ? 'fill-[#60A5FA] text-[#93C5FD]'
                         : isMatched
                           ? 'text-warm-gold'
                           : 'text-warm-peach'
-                      }`}
+                    }`}
                   />
                   <span className="mt-1 font-serif text-[11px] leading-tight text-warm-cream">
                     {card.label}
@@ -564,10 +568,11 @@ export function GamesSection({ sfx }) {
                 key={tab.id}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative rounded-xl py-2.5 text-xs font-medium transition-colors ${isActive
+                className={`relative rounded-xl py-2.5 text-xs font-medium transition-colors ${
+                  isActive
                     ? 'text-midnight-950 font-semibold'
                     : 'text-slate-300/85 hover:text-warm-cream'
-                  }`}
+                }`}
               >
                 {isActive && (
                   <motion.span
