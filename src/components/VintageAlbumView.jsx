@@ -14,12 +14,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
+  Images,
   MapPin,
+  Music,
+  Pause,
+  Play,
   Sparkles,
   Star,
   X,
 } from 'lucide-react';
 import { CONTENT } from '../data/content';
+import { useCollageAudio } from '../hooks/useCollageAudio';
 
 /**
  * 4 esquineros fotográficos clásicos de álbum antiguo.
@@ -85,7 +90,9 @@ function toRoman(num) {
 }
 
 /**
- * Hoja física de papel pergamino envejecido (bordes suaves, sin rigidez cuadrada).
+ * Hoja física de papel pergamino envejecido.
+ * Si la página tiene `gallery` (varias fotos de una misma salida), muestra
+ * una pila de Polaroids asomándose detrás + botón "Ver más" hacia el collage animado.
  */
 function AlbumPaperSheet({
   page,
@@ -93,13 +100,17 @@ function AlbumPaperSheet({
   imgErrorMap,
   onImgError,
   onOpenLightbox,
+  onOpenCollage,
   canGoNext,
   onCornerFlip,
   interactive = true,
 }) {
+  const hasGallery =
+    page.type === 'moment' && Array.isArray(page.data.gallery) && page.data.gallery.length > 1;
+
   return (
     <div
-      className="relative min-h-[548px] w-full overflow-hidden rounded-r-[1.6rem] rounded-l-[0.45rem] border border-[#C6AE84]/90 bg-[#F3E6CE] text-[#2F2119] shadow-[inset_0_0_28px_rgba(140,104,64,0.22)]"
+      className="relative min-h-[560px] w-full overflow-hidden rounded-r-[1.6rem] rounded-l-[0.45rem] border border-[#C6AE84]/90 bg-[#F3E6CE] text-[#2F2119] shadow-[inset_0_0_28px_rgba(140,104,64,0.22)]"
       style={{
         backgroundImage:
           'radial-gradient(circle at 20% 14%, rgba(255, 250, 238, 0.78), transparent 54%), radial-gradient(circle at 86% 88%, rgba(182, 143, 92, 0.28), transparent 56%)',
@@ -116,9 +127,8 @@ function AlbumPaperSheet({
         className="pointer-events-none absolute inset-y-3 right-0 w-1.5 rounded-r-full bg-gradient-to-l from-[#D5C09C] to-transparent"
       />
 
-      {/* Contenido de la hoja con márgenes orgánicos */}
       <div className="relative p-5 pl-7 pb-11">
-        {/* Cabecera sutil de página */}
+        {/* Cabecera de página */}
         <div className="flex items-center justify-between gap-2 border-b border-[#B89D72]/45 pb-2.5">
           <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#6D5038] uppercase">
             PÁGINA {page.roman}
@@ -126,10 +136,11 @@ function AlbumPaperSheet({
 
           {page.type === 'moment' ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${page.data.isPrimary
-                ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
-                : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
-                }`}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${
+                page.data.isPrimary
+                  ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
+                  : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
+              }`}
             >
               {page.data.stampLabel}
             </span>
@@ -142,61 +153,93 @@ function AlbumPaperSheet({
 
         {page.type === 'moment' ? (
           <div className="pt-5">
-            {/* Fotografía montada con cinta vintage + 4 esquineros */}
-            <div className="relative mx-auto w-full max-w-[290px] -rotate-[0.8deg] rounded-sm bg-[#FBF6EC] p-2.5 shadow-[0_12px_26px_rgba(48,30,18,0.22)] ring-1 ring-[#C9B38C]/80">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-2.5 left-1/2 z-20 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/75 shadow-sm"
-              />
-              <PhotoCorners />
-
-              {page.data.image && !imgErrorMap[page.data.id] ? (
-                <button
-                  type="button"
-                  disabled={!interactive}
-                  onClick={() => interactive && onOpenLightbox(page.data)}
-                  className="block aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#2A1D17] focus:outline-none"
-                >
-                  <img
-                    src={page.data.image}
-                    alt={page.data.title}
-                    onError={() => onImgError(page.data.id)}
-                    className="h-full w-full object-cover sepia-[0.12] contrast-[1.03]"
-                  />
-                </button>
-              ) : (
-                <div
-                  className={`relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-[2px] bg-gradient-to-br ${page.data.tint} p-4 text-center text-[#F6E8D2]`}
-                >
+            {/* Pila sutil de fotos detrás cuando el recuerdo tiene collage */}
+            <div className="relative mx-auto w-full max-w-[290px]">
+              {hasGallery && (
+                <>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-2.5 right-2.5 flex h-12 w-12 rotate-12 flex-col items-center justify-center rounded-full border border-dashed border-[#F0D39A]/50 font-mono text-[7px] leading-tight text-[#F0D39A]/80 uppercase"
-                  >
-                    <span>{page.data.dateStamp}</span>
-                  </span>
-
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E6C584]/45 bg-black/25">
-                    {page.data.isPrimary ? (
-                      <Heart className="h-5 w-5 fill-[#F0D39A] text-[#F0D39A]" />
-                    ) : (
-                      <Camera className="h-5 w-5 text-[#F0D39A]" />
-                    )}
-                  </div>
-                  <span className="mt-2.5 font-hand text-xl text-[#FBF0DC]">
-                    {album.photoPlaceholderLabel}
-                  </span>
-                  <span className="mt-0.5 max-w-[26ch] font-mono text-[8.5px] tracking-[0.12em] text-[#E6D3B5]/75 uppercase">
-                    {album.photoPlaceholderHint}
-                  </span>
-                </div>
+                    className="pointer-events-none absolute inset-0 -rotate-[4deg] translate-x-[-4px] translate-y-[4px] rounded-sm bg-[#EFE3CC] shadow-md ring-1 ring-[#C9B38C]/75"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rotate-[3.4deg] translate-x-[5px] translate-y-[3px] rounded-sm bg-[#F5EAD6] shadow-md ring-1 ring-[#C9B38C]/75"
+                  />
+                </>
               )}
 
-              <p className="mt-2 text-center font-hand text-[1.18rem] leading-tight text-[#563D2D]">
-                {page.data.handwrittenNote}
-              </p>
+              {/* Fotografía principal montada con cinta vintage + 4 esquineros */}
+              <div className="relative z-10 -rotate-[0.8deg] rounded-sm bg-[#FBF6EC] p-2.5 shadow-[0_12px_26px_rgba(48,30,18,0.24)] ring-1 ring-[#C9B38C]/80">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2.5 left-1/2 z-20 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 shadow-sm"
+                />
+                <PhotoCorners />
+
+                {page.data.image && !imgErrorMap[page.data.id] ? (
+                  <button
+                    type="button"
+                    disabled={!interactive}
+                    onClick={() => {
+                      if (!interactive) return;
+                      if (hasGallery) {
+                        onOpenCollage(page.data);
+                      } else {
+                        onOpenLightbox(page.data);
+                      }
+                    }}
+                    className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#2A1D17] focus:outline-none"
+                  >
+                    <motion.img
+                      src={page.data.image}
+                      alt={page.data.title}
+                      initial={{ scale: 1.04, opacity: 0.85 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                      onError={() => onImgError(page.data.id)}
+                      className="h-full w-full object-cover sepia-[0.06] contrast-[1.03] transition-transform duration-500 group-hover:scale-105 will-change-transform"
+                    />
+                    {hasGallery && (
+                      <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] font-medium text-[#FBF0DC] backdrop-blur-md">
+                        <Images className="h-3 w-3 text-[#F6C46D]" />
+                        {page.data.gallery.length} fotos
+                      </span>
+                    )}
+                  </button>
+                ) : (
+                  <div
+                    className={`relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-[2px] bg-gradient-to-br ${page.data.tint} p-4 text-center text-[#F6E8D2]`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 right-2.5 flex h-12 w-12 rotate-12 flex-col items-center justify-center rounded-full border border-dashed border-[#F0D39A]/50 font-mono text-[7px] leading-tight text-[#F0D39A]/80 uppercase"
+                    >
+                      <span>{page.data.dateStamp}</span>
+                    </span>
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E6C584]/45 bg-black/25">
+                      {page.data.isPrimary ? (
+                        <Heart className="h-5 w-5 fill-[#F0D39A] text-[#F0D39A]" />
+                      ) : (
+                        <Camera className="h-5 w-5 text-[#F0D39A]" />
+                      )}
+                    </div>
+                    <span className="mt-2.5 font-hand text-xl text-[#FBF0DC]">
+                      {album.photoPlaceholderLabel}
+                    </span>
+                    <span className="mt-0.5 max-w-[26ch] font-mono text-[8.5px] tracking-[0.12em] text-[#E6D3B5]/75 uppercase">
+                      {album.photoPlaceholderHint}
+                    </span>
+                  </div>
+                )}
+
+                <p className="mt-2 text-center font-hand text-[1.18rem] leading-tight text-[#563D2D]">
+                  {page.data.handwrittenNote}
+                </p>
+              </div>
             </div>
 
-            {/* Nota escrita a mano / libreta rayada */}
+            {/* Título, fecha, lugar, descripción y botón "Ver más" del collage */}
             <div className="mt-5 text-left">
               <h3 className="font-serif text-[1.42rem] leading-snug font-normal text-[#2A1B14]">
                 {page.data.title}
@@ -224,6 +267,21 @@ function AlbumPaperSheet({
                   {page.data.description}
                 </p>
               </div>
+
+              {/* Botón "Ver más" que despliega el collage animado + música */}
+              {hasGallery && (
+                <motion.button
+                  type="button"
+                  disabled={!interactive}
+                  onClick={() => interactive && onOpenCollage(page.data)}
+                  whileTap={{ scale: 0.96 }}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#8E5B3A]/50 bg-gradient-to-r from-[#3D221E] via-[#562B27] to-[#3D221E] px-4 py-3 text-xs font-semibold text-[#F7E5C4] shadow-[0_8px_22px_rgba(45,24,18,0.28)] transition-colors hover:border-[#D4AF6A]"
+                >
+                  <Images className="h-4 w-4 text-[#E6C584]" />
+                  <span>Ver más · Collage ({page.data.gallery.length} fotos)</span>
+                  <Music className="h-3.5 w-3.5 text-[#E6C584]/90" />
+                </motion.button>
+              )}
             </div>
           </div>
         ) : (
@@ -246,7 +304,7 @@ function AlbumPaperSheet({
         )}
       </div>
 
-      {/* Esquina inferior derecha suavemente curvada (toque directo para pasar hoja) */}
+      {/* Esquina inferior derecha doblada */}
       {interactive && canGoNext && (
         <button
           type="button"
@@ -255,7 +313,7 @@ function AlbumPaperSheet({
           className="group absolute bottom-0 right-0 z-20 h-14 w-14 overflow-hidden rounded-br-[1.6rem] focus:outline-none"
         >
           <span
-            className="absolute bottom-0 right-0 h-11 w-11 rounded-tl-[1.1rem] bg-gradient-to-tl from-[#C5AB82] via-[#E5D3B3] to-[#FAF1E2] shadow-[-4px_-4px_12px_rgba(45,28,16,0.22)] transition-transform duration-300 ease-out group-hover:scale-115"
+            className="absolute bottom-0 right-0 h-11 w-11 rounded-tl-[1.1rem] bg-gradient-to-tl from-[#C5AB82] via-[#E5D3B3] to-[#FAF1E2] shadow-[-4px_-4px_12px_rgba(45,28,16,0.22)] transition-transform duration-300 ease-out group-hover:scale-110"
             style={{ clipPath: 'polygon(100% 0, 0 100%, 100% 100%)' }}
           />
         </button>
@@ -271,13 +329,12 @@ function AlbumPaperBackFace() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full min-h-[548px] w-full items-center justify-center overflow-hidden rounded-l-[1.6rem] rounded-r-[0.45rem] border border-[#C2AA80] bg-[#E9D9BA] shadow-[inset_0_0_32px_rgba(120,86,50,0.26)]"
+      className="relative flex h-full min-h-[560px] w-full items-center justify-center overflow-hidden rounded-l-[1.6rem] rounded-r-[0.45rem] border border-[#C2AA80] bg-[#E9D9BA] shadow-[inset_0_0_32px_rgba(120,86,50,0.26)]"
       style={{
         backgroundImage:
           'radial-gradient(circle at 75% 25%, rgba(255, 248, 232, 0.55), transparent 55%), linear-gradient(90deg, rgba(112, 80, 48, 0.14) 0%, transparent 25%, rgba(92, 62, 34, 0.25) 100%)',
       }}
     >
-      {/* Sutil marca de agua del papel antiguo */}
       <div className="flex flex-col items-center opacity-30 text-[#6D4E35]">
         <Heart className="h-7 w-7 fill-[#60A5FA]/70 text-[#3B82F6]/80" />
         <span className="mt-2 font-serif text-lg italic tracking-[0.1em]">
@@ -289,27 +346,336 @@ function AlbumPaperBackFace() {
   );
 }
 
+/**
+ * Collage animado de recuerdos con Polaroids escalonadas + reproductor suave
+ * ("Quisiera Ser · Luis Silva") + visor individual ampliable.
+ */
+function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
+  const [zoomIndex, setZoomIndex] = useState(null);
+  const gallery = moment.gallery || [];
+  const mainPhoto = gallery[0];
+  const restPhotos = gallery.slice(1);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  const handleOpenZoom = (idx) => {
+    sfx.playSoftPop(1.1);
+    setZoomIndex(idx);
+  };
+
+  const handleCycleZoom = (delta) => {
+    sfx.playSoftPop(delta > 0 ? 1.08 : 0.94);
+    setZoomIndex((prev) => (prev + delta + gallery.length) % gallery.length);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.32 }}
+      className="fixed inset-0 z-50 flex flex-col bg-[#120B09]/97 backdrop-blur-xl"
+    >
+      {/* Barra superior del collage con música de fondo */}
+      <div className="flex items-center justify-between gap-2 border-b border-[#D4AF6A]/20 bg-[#1B100D]/95 px-4 py-3.5">
+        <button
+          type="button"
+          onClick={collageAudio.toggle}
+          className="flex min-w-0 items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-[#D4AF6A]/12 px-3.5 py-1.5 text-[11px] font-medium text-[#F5DB9F]"
+        >
+          {collageAudio.isPlaying ? (
+            <Pause className="h-3.5 w-3.5 shrink-0" />
+          ) : (
+            <Play className="h-3.5 w-3.5 shrink-0" />
+          )}
+          <span className="truncate">
+            {sfx.isMuted
+              ? 'Audio silenciado'
+              : moment.collageSongTitle || 'Música romántica'}
+          </span>
+          {collageAudio.isPlaying && !sfx.isMuted && (
+            <span className="ml-0.5 flex h-2.5 items-end gap-[2px]">
+              {[0, 1, 2].map((b) => (
+                <motion.span
+                  key={b}
+                  className="h-full w-[2px] origin-bottom rounded-full bg-[#F5DB9F]"
+                  animate={{ scaleY: [0.3, 1, 0.4] }}
+                  transition={{
+                    duration: 0.9 + b * 0.18,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                />
+              ))}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar collage"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#F5EBD8]"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* Escenario scrollable del collage animado */}
+      <div className="relative flex-1 overflow-y-auto px-4 py-7">
+        {/* Luz cálida suave */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10"
+          style={{
+            background:
+              'radial-gradient(85% 55% at 50% 25%, rgba(212, 163, 98, 0.16) 0%, rgba(18, 11, 9, 0.96) 72%)',
+          }}
+        />
+
+        <div className="mx-auto max-w-md pb-10">
+          {/* Encabezado del recuerdo */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="text-center"
+          >
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.22em] text-[#D4AF6A] uppercase">
+              <Sparkles className="h-3 w-3" />
+              {moment.date}
+            </span>
+            <h2 className="mt-1.5 font-serif text-3xl font-light text-[#FAF0DD]">
+              {moment.title}
+            </h2>
+            <p className="mt-1 text-xs text-[#D5BEA0]/80">
+              Toca cualquier fotografía para verla en grande
+            </p>
+          </motion.div>
+
+          {/* FOTO PRINCIPAL DEL COLLAGE (entra suavemente arriba) */}
+          {mainPhoto && (
+            <motion.button
+              type="button"
+              onClick={() => handleOpenZoom(0)}
+              initial={{ opacity: 0, y: 28, scale: 0.92, rotate: -4 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: mainPhoto.tilt || -1.4 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 22, delay: 0.08 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative mx-auto mt-7 block w-full max-w-[330px] rounded-sm bg-[#FBF6EC] p-3 pb-4 text-center shadow-[0_24px_55px_rgba(0,0,0,0.65)] ring-1 ring-[#C9B38C]/80 will-change-transform focus:outline-none"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 -rotate-1 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 shadow-sm"
+              />
+              <PhotoCorners />
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#241813]">
+                <img
+                  src={mainPhoto.src}
+                  alt={mainPhoto.caption}
+                  className="h-full w-full object-cover sepia-[0.05]"
+                />
+              </div>
+              <p className="mt-2.5 font-hand text-xl text-[#4E3628]">
+                {mainPhoto.caption}
+              </p>
+            </motion.button>
+          )}
+
+          {/* RESTO DE FOTOS EN COLLAGE ESCALONADO TIPO MESA DE ÁLBUM */}
+          {restPhotos.length > 0 && (
+            <div className="mt-6 grid grid-cols-2 gap-4 px-1">
+              {restPhotos.map((photo, idx) => (
+                <motion.button
+                  key={photo.src}
+                  type="button"
+                  onClick={() => handleOpenZoom(idx + 1)}
+                  initial={{
+                    opacity: 0,
+                    y: 34,
+                    scale: 0.88,
+                    rotate: idx % 2 === 0 ? -7 : 7,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: idx % 2 === 1 ? 10 : 0,
+                    scale: 1,
+                    rotate: photo.tilt ?? (idx % 2 === 0 ? -2.6 : 2.4),
+                  }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 190,
+                    damping: 20,
+                    delay: 0.24 + idx * 0.16,
+                  }}
+                  whileHover={{ scale: 1.03, rotate: 0 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="relative block rounded-sm bg-[#FBF6EC] p-2 pb-3 text-center shadow-[0_18px_40px_rgba(0,0,0,0.6)] ring-1 ring-[#C9B38C]/80 will-change-transform focus:outline-none"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${
+                      idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
+                    }`}
+                  />
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#241813]">
+                    <img
+                      src={photo.src}
+                      alt={photo.caption}
+                      className="h-full w-full object-cover sepia-[0.05]"
+                    />
+                  </div>
+                  <p className="mt-2 font-hand text-base leading-tight text-[#4E3628]">
+                    {photo.caption}
+                  </p>
+                </motion.button>
+              ))}
+            </div>
+          )}
+
+          {/* Carta manuscrita debajo del collage */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.5 }}
+            className="mt-10 rounded-2xl border border-[#C6AE84]/70 bg-[#F3E6CE] p-5 text-[#2F2119] shadow-[0_22px_50px_rgba(0,0,0,0.55)]"
+          >
+            <div className="flex items-center justify-between border-b border-[#B89D72]/45 pb-2 text-[11px] text-[#6B4E37]">
+              <span className="inline-flex items-center gap-1.5 font-mono">
+                <Calendar className="h-3.5 w-3.5 text-[#8E5B3A]" />
+                {moment.date}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5 text-[#9B483D]" />
+                {moment.location}
+              </span>
+            </div>
+
+            <p className="mt-3.5 font-serif text-[1.02rem] leading-relaxed text-[#3B281E]">
+              {moment.description}
+            </p>
+
+            <div className="mt-4 flex items-center justify-center gap-1.5 pt-1">
+              <span className="font-serif text-base italic tracking-[0.1em] text-[#5D3F2E]">
+                {CONTENT.meta.signatureWord}
+              </span>
+              <Heart className="h-4 w-4 fill-[#60A5FA] text-[#3B82F6]" />
+            </div>
+          </motion.div>
+
+          <div className="mt-6 flex justify-center">
+            <motion.button
+              type="button"
+              onClick={onClose}
+              whileTap={{ scale: 0.95 }}
+              className="rounded-full border border-[#D4AF6A]/45 bg-[#241411] px-6 py-2.5 text-xs font-medium text-[#F5E3C3]"
+            >
+              Volver al álbum
+            </motion.button>
+          </div>
+        </div>
+      </div>
+
+      {/* Visor individual al tocar una foto dentro del collage */}
+      <AnimatePresence>
+        {zoomIndex !== null && gallery[zoomIndex] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomIndex(null)}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/92 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              key={gallery[zoomIndex].src}
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-2xl border border-[#C9B38C]/50 bg-[#F3E7CF] p-3 text-[#2F2119] shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setZoomIndex(null)}
+                aria-label="Cerrar vista ampliada"
+                className="absolute top-5 right-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <img
+                src={gallery[zoomIndex].src}
+                alt={gallery[zoomIndex].caption}
+                className="max-h-[68vh] w-full rounded-lg object-contain bg-[#1E1410]"
+              />
+
+              <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                <button
+                  type="button"
+                  onClick={() => handleCycleZoom(-1)}
+                  aria-label="Foto anterior"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#A68B64]/50 bg-[#E8D8B9] text-[#3B261B]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <div className="text-center">
+                  <p className="font-hand text-xl text-[#4E3628]">
+                    {gallery[zoomIndex].caption}
+                  </p>
+                  <span className="font-mono text-[10px] text-[#7A5D43]">
+                    {zoomIndex + 1} / {gallery.length}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleCycleZoom(1)}
+                  aria-label="Foto siguiente"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#A68B64]/50 bg-[#E8D8B9] text-[#3B261B]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
 export function VintageAlbumView({ sfx, onBack }) {
   const { album, meta } = CONTENT;
   const [isOpen, setIsOpen] = useState(false);
   const [pageIdx, setPageIdx] = useState(0);
-  // turnState = null | { underIdx, turningIdx, targetIdx }
   const [turnState, setTurnState] = useState(null);
   const [imgErrorMap, setImgErrorMap] = useState({});
   const [lightboxMoment, setLightboxMoment] = useState(null);
+  const [collageMoment, setCollageMoment] = useState(null);
 
-  // Un solo MotionValue continuo (0 = hoja plana, 1 = hoja completamente volteada hacia el lomo)
+  const collageAudio = useCollageAudio(sfx.isMuted);
+
   const turnProgress = useMotionValue(0);
   const animControlsRef = useRef(null);
   const dragSessionRef = useRef(null);
 
-  // Curva física orgánica: rotación + ligero arqueo flexible (skewY) + brillo viajero + sombra suave
   const sheetRotateY = useTransform(turnProgress, [0, 1], [0, -168]);
   const sheetSkewY = useTransform(turnProgress, [0, 0.28, 0.65, 1], [0, -4.2, -2.4, 0]);
   const sheetScaleY = useTransform(turnProgress, [0, 0.45, 1], [1, 1.018, 0.99]);
   const sheetOpacity = useTransform(turnProgress, [0, 0.82, 0.96, 1], [1, 1, 0.45, 0]);
   const sheenX = useTransform(turnProgress, [0, 0.5, 1], ['95%', '10%', '-95%']);
-  const sheenOpacity = useTransform(turnProgress, [0, 0.18, 0.52, 0.85, 1], [0, 0.55, 0.65, 0.25, 0]);
+  const sheenOpacity = useTransform(
+    turnProgress,
+    [0, 0.18, 0.52, 0.85, 1],
+    [0, 0.55, 0.65, 0.25, 0]
+  );
   const underShadowOpacity = useTransform(turnProgress, [0, 0.22, 0.62, 1], [0.05, 0.44, 0.22, 0]);
   const underShadowScaleX = useTransform(turnProgress, [0, 0.55, 1], [1, 0.55, 0.12]);
 
@@ -357,6 +723,19 @@ export function VintageAlbumView({ sfx, onBack }) {
     setIsOpen(false);
   };
 
+  const handleOpenCollage = (moment) => {
+    sfx.playSparkle();
+    sfx.vibrate([12, 24, 14]);
+    setCollageMoment(moment);
+    collageAudio.play({ audioFile: moment.collageAudioFile });
+  };
+
+  const handleCloseCollage = () => {
+    sfx.playSoftPop(0.9);
+    collageAudio.stop(false);
+    setCollageMoment(null);
+  };
+
   const animateFluidTurn = (targetIdx, initialProgress = null) => {
     const currentBase = turnState ? turnState.targetIdx : pageIdx;
     if (targetIdx < 0 || targetIdx >= pages.length || targetIdx === currentBase) return;
@@ -391,14 +770,13 @@ export function VintageAlbumView({ sfx, onBack }) {
     });
   };
 
-  // Arrastre interactivo real con el dedo: la hoja sigue tu pulgar y gira fluidamente
   const handlePointerDown = (e) => {
     if (e.target.closest('button')) return;
     if (turnState) return;
     dragSessionRef.current = {
       startX: e.clientX,
       startY: e.clientY,
-      mode: null, // 'forward' | 'backward' | 'vertical'
+      mode: null,
       targetIdx: null,
     };
   };
@@ -458,7 +836,6 @@ export function VintageAlbumView({ sfx, onBack }) {
 
     if (drag.mode === 'forward') {
       if (p > 0.16) {
-        // Completa el giro hacia adelante desde donde soltaste el dedo
         sfx.playPageTurn();
         sfx.vibrate(10);
         animControlsRef.current = animate(turnProgress, 1, {
@@ -472,7 +849,6 @@ export function VintageAlbumView({ sfx, onBack }) {
           },
         });
       } else {
-        // Vuelve suavemente a descansar plana
         animControlsRef.current = animate(turnProgress, 0, {
           duration: 0.3,
           ease: [0.22, 1, 0.36, 1],
@@ -485,7 +861,6 @@ export function VintageAlbumView({ sfx, onBack }) {
       }
     } else if (drag.mode === 'backward') {
       if (p < 0.84) {
-        // Completa el regreso de la página anterior
         sfx.playPageTurn();
         sfx.vibrate(10);
         animControlsRef.current = animate(turnProgress, 0, {
@@ -525,7 +900,6 @@ export function VintageAlbumView({ sfx, onBack }) {
 
   return (
     <div className="relative min-h-[100svh] w-full overflow-x-hidden bg-[#120B09] text-[#F5EBD8] px-4 pt-20 pb-14">
-      {/* Iluminación cálida tipo lámpara de escritorio antiguo */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
@@ -547,9 +921,7 @@ export function VintageAlbumView({ sfx, onBack }) {
 
         <AnimatePresence mode="wait">
           {!isOpen ? (
-            /* ===============================================================
-               PORTADA CERRADA: LIBRO DE CUERO ANTIGUO CON LATÓN Y CINTA
-               =============================================================== */
+            /* PORTADA CERRADA DE CUERO ANTIGUO */
             <motion.div
               key="closed-cover"
               initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -564,14 +936,12 @@ export function VintageAlbumView({ sfx, onBack }) {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full max-w-[348px]"
             >
-              {/* Cinta marcadora burdeos */}
               <div
                 aria-hidden="true"
                 className="absolute -bottom-7 right-12 h-12 w-5 bg-gradient-to-b from-[#8A2E2B] to-[#561816] shadow-lg"
                 style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%)' }}
               />
 
-              {/* Canto de hojas envejecidas a la derecha */}
               <div
                 aria-hidden="true"
                 className="absolute top-4 bottom-4 -right-2.5 w-3.5 rounded-r-xl border-y border-r border-[#BDA885]/70"
@@ -644,9 +1014,7 @@ export function VintageAlbumView({ sfx, onBack }) {
               </motion.button>
             </motion.div>
           ) : (
-            /* ===============================================================
-               ÁLBUM ABIERTO CON PASO DE HOJA FLUIDO (ARRABIO REAL + REVERSO)
-               =============================================================== */
+            /* ÁLBUM ABIERTO CON PASO DE HOJA FLUIDO */
             <motion.div
               key="open-album"
               initial={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -655,7 +1023,7 @@ export function VintageAlbumView({ sfx, onBack }) {
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="w-full"
             >
-              {/* Separadores índice arriba del álbum */}
+              {/* Separadores índice */}
               <div className="mb-2 flex items-center justify-center gap-1.5 px-2">
                 {pages.map((p, idx) => {
                   const isCurrent = idx === displayedIdx;
@@ -665,10 +1033,11 @@ export function VintageAlbumView({ sfx, onBack }) {
                       key={p.type === 'moment' ? p.data.id : 'blank'}
                       type="button"
                       onClick={() => animateFluidTurn(idx)}
-                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${isCurrent
-                        ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
-                        : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
-                        }`}
+                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
+                        isCurrent
+                          ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
+                          : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
+                      }`}
                     >
                       {isPrimary && (
                         <Star className="h-2.5 w-2.5 fill-current text-[#B57B2C]" />
@@ -679,14 +1048,12 @@ export function VintageAlbumView({ sfx, onBack }) {
                 })}
               </div>
 
-              {/* Cubierta de cuero con lomo físico a la izquierda */}
               <div className="relative rounded-r-[1.95rem] rounded-l-lg border border-[#5D3C2F] bg-[#2B1714] p-2.5 pl-4 shadow-[0_32px_75px_rgba(0,0,0,0.82)]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-0 w-3.5 rounded-l-lg border-r border-black/50 bg-gradient-to-r from-[#180C0A] via-[#3A201B] to-[#23120F]"
                 />
 
-                {/* Escenario 3D de papel flexible */}
                 <div
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
@@ -695,7 +1062,6 @@ export function VintageAlbumView({ sfx, onBack }) {
                   className="relative w-full select-none touch-pan-y"
                   style={{ perspective: 1800 }}
                 >
-                  {/* HOJA INFERIOR (revelada progresivamente al levantarse la superior) */}
                   <div className="relative z-10">
                     <AlbumPaperSheet
                       page={pages[underIdx]}
@@ -703,13 +1069,13 @@ export function VintageAlbumView({ sfx, onBack }) {
                       imgErrorMap={imgErrorMap}
                       onImgError={markImgError}
                       onOpenLightbox={openLightbox}
+                      onOpenCollage={handleOpenCollage}
                       canGoNext={!turnState && underIdx < pages.length - 1}
                       onCornerFlip={() => animateFluidTurn(underIdx + 1)}
                       interactive={!turnState}
                     />
                   </div>
 
-                  {/* SOMBRA ORGÁNICA PROYECTADA sobre la hoja inferior */}
                   {turnState && (
                     <motion.div
                       aria-hidden="true"
@@ -730,7 +1096,6 @@ export function VintageAlbumView({ sfx, onBack }) {
                     </motion.div>
                   )}
 
-                  {/* HOJA SUPERIOR CON CURVATURA FLEXIBLE + REVERSO DE PAPEL CREMA */}
                   {turnState && (
                     <motion.div
                       style={{
@@ -743,7 +1108,6 @@ export function VintageAlbumView({ sfx, onBack }) {
                       }}
                       className="pointer-events-none absolute inset-0 z-30 will-change-transform"
                     >
-                      {/* Cara frontal de la hoja que gira */}
                       <div
                         className="relative h-full w-full"
                         style={{ backfaceVisibility: 'hidden' }}
@@ -754,11 +1118,11 @@ export function VintageAlbumView({ sfx, onBack }) {
                           imgErrorMap={imgErrorMap}
                           onImgError={markImgError}
                           onOpenLightbox={openLightbox}
+                          onOpenCollage={handleOpenCollage}
                           canGoNext={false}
                           interactive={false}
                         />
 
-                        {/* Brillo curvo viajero que simula la flexibilidad del papel */}
                         <motion.div
                           aria-hidden="true"
                           style={{ opacity: sheenOpacity }}
@@ -779,7 +1143,6 @@ export function VintageAlbumView({ sfx, onBack }) {
                         </motion.div>
                       </div>
 
-                      {/* Reverso de papel pergamino visible al cruzar los 90° */}
                       <div
                         className="absolute inset-0 h-full w-full"
                         style={{
@@ -798,7 +1161,6 @@ export function VintageAlbumView({ sfx, onBack }) {
                 Arrastra suavemente la hoja o toca la esquina doblada
               </p>
 
-              {/* Navegación inferior */}
               <div className="mt-3 flex items-center justify-between gap-3">
                 <motion.button
                   type="button"
@@ -851,7 +1213,19 @@ export function VintageAlbumView({ sfx, onBack }) {
         </motion.button>
       </div>
 
-      {/* Lightbox cuando la página ya tiene foto */}
+      {/* Modal de Collage Animado + Música suave */}
+      <AnimatePresence>
+        {collageMoment && (
+          <VintageCollageModal
+            moment={collageMoment}
+            collageAudio={collageAudio}
+            sfx={sfx}
+            onClose={handleCloseCollage}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox para recuerdos de una sola foto */}
       <AnimatePresence>
         {lightboxMoment && (
           <motion.div
