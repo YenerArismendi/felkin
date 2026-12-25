@@ -136,10 +136,11 @@ function AlbumPaperSheet({
 
           {page.type === 'moment' ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${page.data.isPrimary
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${
+                page.data.isPrimary
                   ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
                   : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
-                }`}
+              }`}
             >
               {page.data.stampLabel}
             </span>
@@ -528,8 +529,9 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
                 >
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
-                      }`}
+                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${
+                      idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
+                    }`}
                   />
                   <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#241813]">
                     <img
@@ -1055,10 +1057,11 @@ export function VintageAlbumView({ sfx, onBack }) {
                       key={p.type === 'moment' ? p.data.id : 'blank'}
                       type="button"
                       onClick={() => animateFluidTurn(idx)}
-                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${isCurrent
+                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
+                        isCurrent
                           ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
                           : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
-                        }`}
+                      }`}
                     >
                       {isPrimary && (
                         <Star className="h-2.5 w-2.5 fill-current text-[#B57B2C]" />
