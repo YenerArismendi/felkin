@@ -11,8 +11,10 @@ import {
   BookOpen,
   Calendar,
   Camera,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Heart,
   Images,
   MapPin,
@@ -101,12 +103,19 @@ function AlbumPaperSheet({
   onImgError,
   onOpenLightbox,
   onOpenCollage,
+  isDescExpanded = false,
+  onToggleDesc,
   canGoNext,
   onCornerFlip,
   interactive = true,
 }) {
   const hasGallery =
     page.type === 'moment' && Array.isArray(page.data.gallery) && page.data.gallery.length > 1;
+  const hasMusicalView =
+    hasGallery || (page.type === 'moment' && Boolean(page.data.collageAudioFile));
+  const isLongDesc =
+    page.type === 'moment' &&
+    (page.data.description.length > 175 || page.data.description.includes('\n'));
 
   return (
     <div
@@ -182,7 +191,7 @@ function AlbumPaperSheet({
                     disabled={!interactive}
                     onClick={() => {
                       if (!interactive) return;
-                      if (hasGallery) {
+                      if (hasMusicalView) {
                         onOpenCollage(page.data);
                       } else {
                         onOpenLightbox(page.data);
@@ -199,12 +208,17 @@ function AlbumPaperSheet({
                       onError={() => onImgError(page.data.id)}
                       className="h-full w-full object-cover sepia-[0.06] contrast-[1.03] transition-transform duration-500 group-hover:scale-105 will-change-transform"
                     />
-                    {hasGallery && (
+                    {hasGallery ? (
                       <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] font-medium text-[#FBF0DC] backdrop-blur-md">
                         <Images className="h-3 w-3 text-[#F6C46D]" />
                         {page.data.gallery.length} fotos
                       </span>
-                    )}
+                    ) : hasMusicalView ? (
+                      <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] font-medium text-[#FBF0DC] backdrop-blur-md">
+                        <Music className="h-3 w-3 text-[#F6C46D]" />
+                        Con canción
+                      </span>
+                    ) : null}
                   </button>
                 ) : (
                   <div
@@ -256,29 +270,64 @@ function AlbumPaperSheet({
                 </span>
               </div>
 
-              {/* Nota escrita a mano sobre papel rayado real (líneas siempre debajo del texto) */}
+              {/* Nota sobre papel rayado real con "Leer más" para textos largos */}
               <div className="relative mt-3 overflow-hidden rounded-xl border border-[#C9B38C]/65 bg-[#F6EBD5]/85 py-3 pl-7 pr-4 shadow-[inset_0_1px_8px_rgba(120,86,50,0.12)]">
                 {/* Margen vertical sutil tipo hoja de carta antigua */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-4 w-[1px] bg-[#B86A5B]/30"
                 />
-                <p
-                  className="text-sm text-[#3F2C21]"
-                  style={{
-                    lineHeight: '28px',
-                    backgroundOrigin: 'content-box',
-                    backgroundSize: '100% 28px',
-                    backgroundImage:
-                      'linear-gradient(to bottom, transparent 26.5px, rgba(145, 114, 78, 0.32) 26.5px, rgba(145, 114, 78, 0.32) 27.5px, transparent 27.5px)',
-                  }}
+
+                <div
+                  className={`relative overflow-hidden transition-[max-height] duration-300 ease-out ${
+                    isLongDesc && !isDescExpanded ? 'max-h-[112px]' : 'max-h-[1200px]'
+                  }`}
                 >
-                  {page.data.description}
-                </p>
+                  <p
+                    className="whitespace-pre-line text-sm text-[#3F2C21]"
+                    style={{
+                      lineHeight: '28px',
+                      backgroundOrigin: 'content-box',
+                      backgroundSize: '100% 28px',
+                      backgroundImage:
+                        'linear-gradient(to bottom, transparent 26.5px, rgba(145, 114, 78, 0.32) 26.5px, rgba(145, 114, 78, 0.32) 27.5px, transparent 27.5px)',
+                    }}
+                  >
+                    {page.data.description}
+                  </p>
+
+                  {isLongDesc && !isDescExpanded && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#F6EBD5] via-[#F6EBD5]/80 to-transparent"
+                    />
+                  )}
+                </div>
+
+                {isLongDesc && (
+                  <button
+                    type="button"
+                    disabled={!interactive}
+                    onClick={() => interactive && onToggleDesc?.(page.data.id)}
+                    className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wide text-[#7A4B12] hover:text-[#4E2F0A] focus:outline-none"
+                  >
+                    {isDescExpanded ? (
+                      <>
+                        <span>Ver menos</span>
+                        <ChevronUp className="h-3.5 w-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        <span>Leer más</span>
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
 
-              {/* Botón "Ver más" que despliega el collage animado + música */}
-              {hasGallery && (
+              {/* Botón "Ver más" / abrir recuerdo con música */}
+              {hasMusicalView && (
                 <motion.button
                   type="button"
                   disabled={!interactive}
@@ -286,9 +335,18 @@ function AlbumPaperSheet({
                   whileTap={{ scale: 0.96 }}
                   className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#8E5B3A]/50 bg-gradient-to-r from-[#3D221E] via-[#562B27] to-[#3D221E] px-4 py-3 text-xs font-semibold text-[#F7E5C4] shadow-[0_8px_22px_rgba(45,24,18,0.28)] transition-colors hover:border-[#D4AF6A]"
                 >
-                  <Images className="h-4 w-4 text-[#E6C584]" />
-                  <span>Ver más · Collage ({page.data.gallery.length} fotos)</span>
-                  <Music className="h-3.5 w-3.5 text-[#E6C584]/90" />
+                  {hasGallery ? (
+                    <>
+                      <Images className="h-4 w-4 text-[#E6C584]" />
+                      <span>Ver más · Collage ({page.data.gallery.length} fotos)</span>
+                      <Music className="h-3.5 w-3.5 text-[#E6C584]/90" />
+                    </>
+                  ) : (
+                    <>
+                      <Music className="h-4 w-4 text-[#E6C584]" />
+                      <span>Ver recuerdo con música</span>
+                    </>
+                  )}
                 </motion.button>
               )}
             </div>
@@ -572,7 +630,7 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
                 className="pointer-events-none absolute inset-y-0 left-4 w-[1px] bg-[#B86A5B]/30"
               />
               <p
-                className="font-serif text-[1.02rem] text-[#3B281E]"
+                className="whitespace-pre-line font-serif text-[1.02rem] text-[#3B281E]"
                 style={{
                   lineHeight: '29px',
                   backgroundOrigin: 'content-box',
@@ -683,6 +741,7 @@ export function VintageAlbumView({ sfx, onBack }) {
   const [imgErrorMap, setImgErrorMap] = useState({});
   const [lightboxMoment, setLightboxMoment] = useState(null);
   const [collageMoment, setCollageMoment] = useState(null);
+  const [expandedDescId, setExpandedDescId] = useState(null);
 
   const collageAudio = useCollageAudio(sfx.isMuted);
 
@@ -743,8 +802,15 @@ export function VintageAlbumView({ sfx, onBack }) {
     sfx.playPageTurn();
     sfx.vibrate(10);
     setTurnState(null);
+    setExpandedDescId(null);
     turnProgress.set(0);
     setIsOpen(false);
+  };
+
+  const handleToggleDesc = (momentId) => {
+    sfx.playSoftPop(expandedDescId === momentId ? 0.94 : 1.08);
+    sfx.vibrate(8);
+    setExpandedDescId((prev) => (prev === momentId ? null : momentId));
   };
 
   const handleOpenCollage = (moment) => {
@@ -774,6 +840,7 @@ export function VintageAlbumView({ sfx, onBack }) {
     sfx.vibrate(10);
 
     setTurnState({ underIdx, turningIdx, targetIdx });
+    setExpandedDescId(null);
 
     const startP = initialProgress !== null ? initialProgress : isForward ? 0 : 1;
     const endP = isForward ? 1 : 0;
@@ -1094,6 +1161,12 @@ export function VintageAlbumView({ sfx, onBack }) {
                       onImgError={markImgError}
                       onOpenLightbox={openLightbox}
                       onOpenCollage={handleOpenCollage}
+                      isDescExpanded={
+                        !turnState &&
+                        pages[underIdx].type === 'moment' &&
+                        expandedDescId === pages[underIdx].data.id
+                      }
+                      onToggleDesc={handleToggleDesc}
                       canGoNext={!turnState && underIdx < pages.length - 1}
                       onCornerFlip={() => animateFluidTurn(underIdx + 1)}
                       interactive={!turnState}
