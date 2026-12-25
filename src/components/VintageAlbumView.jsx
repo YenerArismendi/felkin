@@ -136,11 +136,10 @@ function AlbumPaperSheet({
 
           {page.type === 'moment' ? (
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${
-                page.data.isPrimary
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.13em] uppercase ${page.data.isPrimary
                   ? 'border border-[#A46D28]/55 bg-[#B88234]/15 text-[#7A4B12]'
                   : 'border border-[#8E6B4A]/35 bg-[#8E6B4A]/10 text-[#6F523B]'
-              }`}
+                }`}
             >
               {page.data.stampLabel}
             </span>
@@ -256,14 +255,23 @@ function AlbumPaperSheet({
                 </span>
               </div>
 
-              <div
-                className="mt-3 rounded-xl border border-[#C9B38C]/50 bg-[#EFE2C6]/65 px-3.5 py-2.5"
-                style={{
-                  backgroundImage:
-                    'repeating-linear-gradient(transparent, transparent 25px, rgba(168, 138, 98, 0.22) 25px, rgba(168, 138, 98, 0.22) 26px)',
-                }}
-              >
-                <p className="text-sm leading-[26px] text-[#3F2C21]">
+              {/* Nota escrita a mano sobre papel rayado real (líneas siempre debajo del texto) */}
+              <div className="relative mt-3 overflow-hidden rounded-xl border border-[#C9B38C]/65 bg-[#F6EBD5]/85 py-3 pl-7 pr-4 shadow-[inset_0_1px_8px_rgba(120,86,50,0.12)]">
+                {/* Margen vertical sutil tipo hoja de carta antigua */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-4 w-[1px] bg-[#B86A5B]/30"
+                />
+                <p
+                  className="text-sm text-[#3F2C21]"
+                  style={{
+                    lineHeight: '28px',
+                    backgroundOrigin: 'content-box',
+                    backgroundSize: '100% 28px',
+                    backgroundImage:
+                      'linear-gradient(to bottom, transparent 26.5px, rgba(145, 114, 78, 0.32) 26.5px, rgba(145, 114, 78, 0.32) 27.5px, transparent 27.5px)',
+                  }}
+                >
                   {page.data.description}
                 </p>
               </div>
@@ -520,9 +528,8 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
                 >
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${
-                      idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
-                    }`}
+                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
+                      }`}
                   />
                   <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#241813]">
                     <img
@@ -557,9 +564,24 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
               </span>
             </div>
 
-            <p className="mt-3.5 font-serif text-[1.02rem] leading-relaxed text-[#3B281E]">
-              {moment.description}
-            </p>
+            <div className="relative mt-3.5 overflow-hidden rounded-xl border border-[#C9B38C]/55 bg-[#F7ECD7]/80 py-3 pl-7 pr-4">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-4 w-[1px] bg-[#B86A5B]/30"
+              />
+              <p
+                className="font-serif text-[1.02rem] text-[#3B281E]"
+                style={{
+                  lineHeight: '29px',
+                  backgroundOrigin: 'content-box',
+                  backgroundSize: '100% 29px',
+                  backgroundImage:
+                    'linear-gradient(to bottom, transparent 27.5px, rgba(145, 114, 78, 0.32) 27.5px, rgba(145, 114, 78, 0.32) 28.5px, transparent 28.5px)',
+                }}
+              >
+                {moment.description}
+              </p>
+            </div>
 
             <div className="mt-4 flex items-center justify-center gap-1.5 pt-1">
               <span className="font-serif text-base italic tracking-[0.1em] text-[#5D3F2E]">
@@ -1033,11 +1055,10 @@ export function VintageAlbumView({ sfx, onBack }) {
                       key={p.type === 'moment' ? p.data.id : 'blank'}
                       type="button"
                       onClick={() => animateFluidTurn(idx)}
-                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${
-                        isCurrent
+                      className={`inline-flex items-center gap-1 rounded-t-xl border-x border-t px-3 py-1.5 font-mono text-[10px] font-semibold transition-colors ${isCurrent
                           ? 'border-[#C9B38C] bg-[#F3E7CF] text-[#3B261B] shadow-sm'
                           : 'border-[#5A3A2E]/70 bg-[#261512]/80 text-[#CBB592]/80 hover:text-[#F5E3C3]'
-                      }`}
+                        }`}
                     >
                       {isPrimary && (
                         <Star className="h-2.5 w-2.5 fill-current text-[#B57B2C]" />
