@@ -351,9 +351,9 @@ export function HeartCatcherGame({ sfx }) {
       else if (roll < cloudChance + 0.1) kind = 'star';
       else if (roll < cloudChance + 0.44) kind = 'blueHeart';
 
-      // Incremento real y progresivo de velocidad conforme avanza el juego
+      // Incremento real y progresivo de velocidad adaptado a partida más larga
       const speedMultiplier =
-        1 + (g.fill / 100) * 0.85 + Math.min(elapsedSec / 55, 0.48);
+        1 + (g.fill / 100) * 0.9 + Math.min(elapsedSec / 85, 0.55);
 
       const baseSpeed =
         kind === 'star'
@@ -513,8 +513,8 @@ export function HeartCatcherGame({ sfx }) {
               showTempBanner('¡Cuidado! Te queda 1 oportunidad');
             }
           } else {
-            // Valores más largos y progresivos para que la partida sea más emocionante
-            const gain = it.kind === 'star' ? 10 : it.kind === 'blueHeart' ? 6 : 4;
+            // Progreso más largo (~45-60s) para disfrutar los 5 niveles de velocidad
+            const gain = it.kind === 'star' ? 6 : it.kind === 'blueHeart' ? 3 : 2;
             g.fill = Math.min(100, g.fill + gain);
             setFillPercent(g.fill);
             setPulseTick((t) => t + 1);
@@ -727,9 +727,9 @@ export function HeartCatcherGame({ sfx }) {
 
         {/* Leyenda rápida de objetos y 2 oportunidades */}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-xl border border-white/8 bg-midnight-950/60 px-3 py-2 font-mono text-[10px]">
-          <span className="text-[#93C5FD]">✦ +4%</span>
-          <span className="text-[#60A5FA]">♥ +6%</span>
-          <span className="text-warm-gold">★ +10%</span>
+          <span className="text-[#93C5FD]">✦ +2%</span>
+          <span className="text-[#60A5FA]">♥ +3%</span>
+          <span className="text-warm-gold">★ +6%</span>
           <span className="text-red-300">☁ -1 vida (2 vidas)</span>
         </div>
 

@@ -1,11 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useScroll } from 'framer-motion';
-import { CONTENT } from './data/content';
 import { useSoundEffects } from './hooks/useSoundEffects';
-import { useBackgroundPlaylist } from './hooks/useBackgroundPlaylist';
 import { AtmosphereBackdrop } from './components/AtmosphereBackdrop';
 import { AlbumShortcut } from './components/AlbumShortcut';
-import { MusicBar } from './components/MusicBar';
 import { SoundToggle } from './components/SoundToggle';
 import { HeroSection } from './components/HeroSection';
 import { ContrastSection } from './components/ContrastSection';
@@ -34,11 +31,6 @@ export default function App() {
   const sfx = useSoundEffects();
   const [view, setView] = useState(() => getViewFromHash());
   const [isWidgetGuideOpen, setIsWidgetGuideOpen] = useState(false);
-
-  const bgm = useBackgroundPlaylist(CONTENT.playlist, {
-    enabled: view !== 'widget',
-    globalMuted: sfx.isMuted,
-  });
 
   // Sincroniza con el botón "Atrás" del celular usando hash (compatible con GitHub Pages)
   useEffect(() => {
@@ -82,11 +74,11 @@ export default function App() {
     }
   }, [view, openAlbum, closeToStory]);
 
-  // Vista limpia exclusiva para apps de Web Widget en Android (#/widget)
+  // Vista ampliada del Widget (#/widget) con música aleatoria de fondo
   if (view === 'widget') {
     return (
       <MotionConfig reducedMotion="user">
-        <WidgetFrameView onOpenAlbum={openAlbum} />
+        <WidgetFrameView onOpenAlbum={openAlbum} onBackToStory={closeToStory} />
       </MotionConfig>
     );
   }
@@ -111,14 +103,6 @@ export default function App() {
           onToggle={sfx.toggleMute}
         />
 
-        {/* Reproductor flotante discreto de música aleatoria */}
-        <MusicBar
-          bgm={bgm}
-          isMuted={sfx.isMuted}
-          isAlbumOpen={isAlbumOpen}
-          sfx={sfx}
-        />
-
         {/* Modal paso a paso para agregar el Widget en iPhone y Android */}
         <WidgetGuideModal
           isOpen={isWidgetGuideOpen}
@@ -139,7 +123,7 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.32 }}
             >
-              <VintageAlbumView sfx={sfx} bgm={bgm} onBack={closeToStory} />
+              <VintageAlbumView sfx={sfx} onBack={closeToStory} />
             </motion.div>
           ) : (
             <motion.div
@@ -160,7 +144,7 @@ export default function App() {
                 <HarmonySection />
                 <SecretNotesSection sfx={sfx} />
                 <ReasonsDeckSection sfx={sfx} />
-                <StoriesSection sfx={sfx} bgm={bgm} />
+                <StoriesSection sfx={sfx} />
                 <GamesSection sfx={sfx} />
                 <HeartbeatSection sfx={sfx} />
                 <ClimaxSection sfx={sfx} onOpenAlbum={openAlbum} />
