@@ -1,0 +1,10 @@
+{
+  "name": "Aishiteru · Nuestro Rincón",
+  "short_name": "Aishiteru",
+  "description": "Nuestro rincón especial y álbum de recuerdos",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07090F",
+  "theme_color": "#07090F"
+}
+

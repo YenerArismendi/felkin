@@ -395,7 +395,7 @@ export const CONTENT = {
     tabs: [
       { id: 'who', label: '¿Quién es?' },
       { id: 'memory', label: 'Memorama' },
-      { id: 'wheel', label: 'Vales' },
+      { id: 'catcher', label: 'Llena el ♥' },
     ],
     whoGame: {
       intro: 'Responde rápido y con total honestidad:',
@@ -497,13 +497,21 @@ export const CONTENT = {
         },
       ],
     },
-    wheelGame: {
-      title: 'Ruleta de vales para los dos',
+    catcherGame: {
+      title: 'Llena el corazón azul',
       subtitle:
-        'Gira para sacar un vale real que puedes cobrarme cuando quieras.',
-      spinLabel: 'Girar vale',
-      spinningLabel: 'Eligiendo…',
-      redeemNote: 'Toma captura de pantalla para cobrarlo cuando quieras ♥',
+        'Se abre en pantalla completa. Mueve el soporte inferior para llenar el corazón azul al 100% mientras sube la velocidad. Tienes 2 oportunidades: ¡esquiva las nubes oscuras o perderás!',
+      startLabel: 'Jugar en pantalla completa',
+      playAgainLabel: 'Jugar por otro vale',
+      retryLabel: 'Intentar de nuevo',
+      savedButtonLabel: 'Vales ganados',
+      controlHint: 'Desliza tu dedo para mover el soporte · Esquiva las nubes',
+      winBadge: 'CORAZÓN AZUL AL 100% · PREMIO DESBLOQUEADO',
+      loseBadge: 'SIN OPORTUNIDADES',
+      loseTitle: '¡Casi lo logras!',
+      loseSubtitle:
+        'Las nubes te alcanzaron esta vez, pero puedes intentarlo de nuevo y llevarte tu vale.',
+      redeemNote: 'Se guardó en tu navegador · toma captura para cobrarlo cuando quieras ♥',
       vouchers: [
         {
           id: 'v1',
@@ -540,6 +548,18 @@ export const CONTENT = {
           code: 'VALE #06',
           title: 'Tarde de calma y películas',
           detail: 'Cero distracciones, tu elección de peli (¿La Bella y la Bestia?).',
+        },
+        {
+          id: 'v7',
+          code: 'VALE #07',
+          title: 'Masaje relajante sin afán',
+          detail: 'Para quitarte todo el cansancio del día mientras descansamos juntos.',
+        },
+        {
+          id: 'v8',
+          code: 'VALE #08',
+          title: 'Una nota escrita a mano solo para ti',
+          detail: 'Porque una nota ya cambió nuestra historia una vez, y quiero escribirte muchas más.',
         },
       ],
     },

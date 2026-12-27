@@ -4,7 +4,6 @@ import confetti from 'canvas-confetti';
 import {
   Activity,
   Gamepad2,
-  Gift,
   Heart,
   Moon,
   RotateCcw,
@@ -14,6 +13,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { CONTENT } from '../data/content';
+import { HeartCatcherGame } from './HeartCatcherGame';
 
 const MEMORY_ICONS = {
   Ruler,
@@ -187,7 +187,7 @@ function WhoGame({ sfx }) {
 }
 
 /* =========================================================================
-   JUEGO 2: MEMORAMA DE NOSOTROS DOS (Personal y emotivo)
+   JUEGO 2: MEMORAMA DE NOSOTROS DOS
    ========================================================================= */
 function MemoryCoupleGame({ sfx }) {
   const { memoryGame } = CONTENT.games;
@@ -281,7 +281,6 @@ function MemoryCoupleGame({ sfx }) {
 
   return (
     <div>
-      {/* Marcador limpio */}
       <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-midnight-950/65 px-4 py-2.5 font-mono text-[11px]">
         <span className="text-slate-300">
           {memoryGame.pairsLabel}:{' '}
@@ -295,7 +294,6 @@ function MemoryCoupleGame({ sfx }) {
         </span>
       </div>
 
-      {/* Mensaje bonito desbloqueado con cada pareja encontrada */}
       <div className="mt-3 min-h-[76px] rounded-2xl border border-warm-gold/20 bg-midnight-950/60 px-3.5 py-3 flex items-center justify-center text-center">
         <AnimatePresence mode="wait">
           {unlockedPair ? (
@@ -327,7 +325,6 @@ function MemoryCoupleGame({ sfx }) {
         </AnimatePresence>
       </div>
 
-      {/* Cuadrícula 3x4 táctil de cartas 3D */}
       <div className="mt-4 grid grid-cols-3 gap-2.5" style={{ perspective: 900 }}>
         {deck.map((card) => {
           const isMatched = matchedPairIds.includes(card.pairId);
@@ -350,7 +347,6 @@ function MemoryCoupleGame({ sfx }) {
                 style={{ transformStyle: 'preserve-3d' }}
                 className="relative h-full w-full will-change-transform"
               >
-                {/* Dorso cerrado */}
                 <div
                   style={{ backfaceVisibility: 'hidden' }}
                   className="absolute inset-0 flex items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-midnight-800 via-[#191E33] to-midnight-950 shadow-md"
@@ -358,7 +354,6 @@ function MemoryCoupleGame({ sfx }) {
                   <span className="text-sm text-warm-gold/65">✦</span>
                 </div>
 
-                {/* Frente descubierto con dato nuestro */}
                 <div
                   style={{
                     transform: 'rotateY(180deg)',
@@ -389,7 +384,6 @@ function MemoryCoupleGame({ sfx }) {
         })}
       </div>
 
-      {/* Cierre feliz al completar todas las parejas */}
       <AnimatePresence>
         {isComplete && (
           <motion.div
@@ -418,107 +412,6 @@ function MemoryCoupleGame({ sfx }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  );
-}
-
-/* =========================================================================
-   JUEGO 3: RULETA DE VALES PARA LOS DOS
-   ========================================================================= */
-function VoucherWheelGame({ sfx }) {
-  const { wheelGame } = CONTENT.games;
-  const [isSpinning, setIsSpinning] = useState(false);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [wonVoucher, setWonVoucher] = useState(null);
-  const timeoutRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  const handleSpin = () => {
-    if (isSpinning) return;
-    setIsSpinning(true);
-    setWonVoucher(null);
-
-    const totalSteps = 14 + Math.floor(Math.random() * wheelGame.vouchers.length);
-    let step = 0;
-
-    const tick = () => {
-      step += 1;
-      const nextIdx = (activeIdx + step) % wheelGame.vouchers.length;
-      setActiveIdx(nextIdx);
-      sfx.playSoftPop(0.95 + (step / totalSteps) * 0.35);
-
-      if (step < totalSteps) {
-        const delay = 55 + Math.pow(step / totalSteps, 2) * 190;
-        timeoutRef.current = setTimeout(tick, delay);
-      } else {
-        setIsSpinning(false);
-        setWonVoucher(wheelGame.vouchers[nextIdx]);
-        sfx.playChime();
-        sfx.vibrate([18, 30, 20]);
-        confetti({
-          particleCount: 44,
-          spread: 75,
-          origin: { y: 0.65 },
-          colors: CONTENT.palette.confettiWarm,
-          disableForReducedMotion: true,
-        });
-      }
-    };
-
-    tick();
-  };
-
-  const currentVoucher = wheelGame.vouchers[activeIdx];
-
-  return (
-    <div className="text-center">
-      <p className="text-xs leading-relaxed text-slate-300/85">{wheelGame.subtitle}</p>
-
-      <div className="relative mt-4 overflow-hidden rounded-2xl border border-dashed border-warm-gold/45 bg-gradient-to-br from-[#1C1626] via-[#281A24] to-[#1A1320] p-5 shadow-inner">
-        <span className="font-mono text-[10px] tracking-[0.22em] text-warm-gold uppercase">
-          {currentVoucher.code}
-        </span>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentVoucher.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.14 }}
-            className="mt-2 min-h-[78px] flex flex-col items-center justify-center"
-          >
-            <h3 className="font-serif text-xl font-normal text-warm-cream">
-              {currentVoucher.title}
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85">
-              {currentVoucher.detail}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        {wonVoucher && !isSpinning && (
-          <p className="mt-3 border-t border-white/10 pt-2.5 font-mono text-[10px] text-warm-peach">
-            {wheelGame.redeemNote}
-          </p>
-        )}
-      </div>
-
-      <motion.button
-        type="button"
-        onClick={handleSpin}
-        disabled={isSpinning}
-        whileTap={{ scale: 0.95 }}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-warm-gold via-warm-peach to-warm-coral px-6 py-3.5 text-xs font-semibold text-midnight-950 shadow-[0_10px_28px_rgba(255,145,115,0.35)] disabled:opacity-70"
-      >
-        <Gift className="h-4 w-4" />
-        {isSpinning ? wheelGame.spinningLabel : wheelGame.spinLabel}
-      </motion.button>
     </div>
   );
 }
@@ -599,7 +492,7 @@ export function GamesSection({ sfx }) {
             >
               {activeTab === 'who' && <WhoGame sfx={sfx} />}
               {activeTab === 'memory' && <MemoryCoupleGame sfx={sfx} />}
-              {activeTab === 'wheel' && <VoucherWheelGame sfx={sfx} />}
+              {activeTab === 'catcher' && <HeartCatcherGame sfx={sfx} />}
             </motion.div>
           </AnimatePresence>
         </div>

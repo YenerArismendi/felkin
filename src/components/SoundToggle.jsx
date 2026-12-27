@@ -7,14 +7,14 @@ export function SoundToggle({ isMuted, isUnlocked, onToggle }) {
   const { soundLabels } = CONTENT.meta;
 
   return (
-    <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <div className="fixed top-4 right-3 z-50 flex items-center gap-2">
       <motion.button
         type="button"
         onClick={onToggle}
         whileTap={{ scale: 0.92 }}
         aria-label={isMuted ? soundLabels.off : soundLabels.on}
         aria-pressed={!isMuted}
-        className="group flex items-center gap-2 rounded-full border border-white/15 bg-midnight-950/65 px-3.5 py-2 text-xs font-medium text-slate-200 shadow-lg backdrop-blur-md transition-colors hover:border-warm-peach/40 hover:text-warm-cream"
+        className="group flex items-center gap-1.5 rounded-full border border-white/15 bg-midnight-950/65 px-3 py-2 text-xs font-medium text-slate-200 shadow-lg backdrop-blur-md transition-colors hover:border-warm-peach/40 hover:text-warm-cream"
       >
         <span className="relative flex h-4 w-4 items-center justify-center">
           {isMuted ? (
@@ -25,7 +25,7 @@ export function SoundToggle({ isMuted, isUnlocked, onToggle }) {
         </span>
 
         <span className="tracking-wide">
-          {isMuted ? soundLabels.off : isUnlocked ? soundLabels.on : 'SFX'}
+          {isMuted ? 'Off' : 'SFX'}
         </span>
 
         {/* Pequeñas barras animadas (solo scaleY para 60fps) */}

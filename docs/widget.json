@@ -1,0 +1,72 @@
+{
+  "title": "Aishiteru",
+  "albumUrl": "https://yenerarismendi.github.io/felkin/#/album",
+  "widgetUrl": "https://yenerarismendi.github.io/felkin/#/widget",
+  "updatedAt": "2026-12-27T01:34:08.090Z",
+  "count": 9,
+  "photos": [
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/PRIMERA%20SALIDA/primer-salida-1.avif",
+      "relativeSrc": "./fotos/PRIMERA%20SALIDA/primer-salida-1.avif",
+      "caption": "Hermosa noche, ¿no?",
+      "date": "19 DIC 2026",
+      "momentTitle": "Nuestra primera salida"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/PRIMERA%20SALIDA/primer-salida2.avif",
+      "relativeSrc": "./fotos/PRIMERA%20SALIDA/primer-salida2.avif",
+      "caption": "Tenerte tan cerca me reinicia la vida",
+      "date": "19 DIC 2026",
+      "momentTitle": "Nuestra primera salida"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/PRIMERA%20SALIDA/primer-salida2-3.avif",
+      "relativeSrc": "./fotos/PRIMERA%20SALIDA/primer-salida2-3.avif",
+      "caption": "Risas, miradas y mil emociones contigo",
+      "date": "19 DIC 2026",
+      "momentTitle": "Nuestra primera salida"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/CUMPLE%20MADRE%2022%202026/CUMPLE-DE-MI-MADRE.avif",
+      "relativeSrc": "./fotos/CUMPLE%20MADRE%2022%202026/CUMPLE-DE-MI-MADRE.avif",
+      "caption": "22 de diciembre · Familia Arismendi",
+      "date": "22 DIC 2026",
+      "momentTitle": "El día que conocí a la familia Arismendi"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/24%20DICIEMBRE%202026/PORTADA.avif",
+      "relativeSrc": "./fotos/24%20DICIEMBRE%202026/PORTADA.avif",
+      "caption": "Primera Navidad juntos",
+      "date": "24 DIC 2026",
+      "momentTitle": "Primera Navidad juntos"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-1.avif",
+      "relativeSrc": "./fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-1.avif",
+      "caption": "La nota que lo empezó todo",
+      "date": "24 DIC 2026",
+      "momentTitle": "Primera Navidad juntos"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-2.avif",
+      "relativeSrc": "./fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-2.avif",
+      "caption": "Lo que creímos imposible está pasando",
+      "date": "24 DIC 2026",
+      "momentTitle": "Primera Navidad juntos"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-3.avif",
+      "relativeSrc": "./fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-3.avif",
+      "caption": "Nochebuena con tu sonrisa",
+      "date": "24 DIC 2026",
+      "momentTitle": "Primera Navidad juntos"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-4.avif",
+      "relativeSrc": "./fotos/24%20DICIEMBRE%202026/24%20DICIEMBRE-4.avif",
+      "caption": "Amo que estemos en esto",
+      "date": "24 DIC 2026",
+      "momentTitle": "Primera Navidad juntos"
+    }
+  ]
+}

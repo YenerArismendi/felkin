@@ -15,21 +15,27 @@ import { GamesSection } from './components/GamesSection';
 import { HeartbeatSection } from './components/HeartbeatSection';
 import { ClimaxSection } from './components/ClimaxSection';
 import { VintageAlbumView } from './components/VintageAlbumView';
+import { WidgetFrameView } from './components/WidgetFrameView';
+import { WidgetGuideModal } from './components/WidgetGuideModal';
 
-function isAlbumHash() {
-  if (typeof window === 'undefined') return false;
-  return window.location.hash === '#/album' || window.location.hash === '#album';
+function getViewFromHash() {
+  if (typeof window === 'undefined') return 'story';
+  const h = window.location.hash;
+  if (h === '#/album' || h === '#album') return 'album';
+  if (h === '#/widget' || h === '#widget') return 'widget';
+  return 'story';
 }
 
 export default function App() {
   const { scrollYProgress } = useScroll();
   const sfx = useSoundEffects();
-  const [view, setView] = useState(() => (isAlbumHash() ? 'album' : 'story'));
+  const [view, setView] = useState(() => getViewFromHash());
+  const [isWidgetGuideOpen, setIsWidgetGuideOpen] = useState(false);
 
-  // Sincroniza con el botón "Atrás" del navegador/celular usando hash (compatible con GitHub Pages)
+  // Sincroniza con el botón "Atrás" del celular usando hash (compatible con GitHub Pages)
   useEffect(() => {
     const onHashChange = () => {
-      setView(isAlbumHash() ? 'album' : 'story');
+      setView(getViewFromHash());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -44,8 +50,16 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const closeAlbum = useCallback(() => {
-    if (window.location.hash === '#/album' || window.location.hash === '#album') {
+  const openWidgetPreview = useCallback(() => {
+    if (window.location.hash !== '#/widget') {
+      window.location.hash = '#/widget';
+    }
+    setView('widget');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const closeToStory = useCallback(() => {
+    if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
     setView('story');
@@ -54,22 +68,32 @@ export default function App() {
 
   const toggleAlbum = useCallback(() => {
     if (view === 'album') {
-      closeAlbum();
+      closeToStory();
     } else {
       openAlbum();
     }
-  }, [view, openAlbum, closeAlbum]);
+  }, [view, openAlbum, closeToStory]);
+
+  // Vista limpia exclusiva para apps de Web Widget en Android (#/widget)
+  if (view === 'widget') {
+    return (
+      <MotionConfig reducedMotion="user">
+        <WidgetFrameView onOpenAlbum={openAlbum} />
+      </MotionConfig>
+    );
+  }
 
   const isAlbumOpen = view === 'album';
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full text-slate-100">
-        {/* Acceso directo flotante al espacio único del Álbum / volver a la historia */}
+        {/* Accesos directos flotantes: Álbum + Guía de Widget */}
         <AlbumShortcut
           sfx={sfx}
           isAlbumOpen={isAlbumOpen}
           onToggleAlbum={toggleAlbum}
+          onOpenWidgetGuide={() => setIsWidgetGuideOpen(true)}
         />
 
         {/* Control discreto de SFX Web Audio API */}
@@ -77,6 +101,17 @@ export default function App() {
           isMuted={sfx.isMuted}
           isUnlocked={sfx.isUnlocked}
           onToggle={sfx.toggleMute}
+        />
+
+        {/* Modal paso a paso para agregar el Widget en iPhone y Android */}
+        <WidgetGuideModal
+          isOpen={isWidgetGuideOpen}
+          onClose={() => {
+            sfx.playSoftPop(0.92);
+            setIsWidgetGuideOpen(false);
+          }}
+          onPreviewWidget={openWidgetPreview}
+          sfx={sfx}
         />
 
         <AnimatePresence mode="wait">
@@ -88,7 +123,7 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.32 }}
             >
-              <VintageAlbumView sfx={sfx} onBack={closeAlbum} />
+              <VintageAlbumView sfx={sfx} onBack={closeToStory} />
             </motion.div>
           ) : (
             <motion.div
