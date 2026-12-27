@@ -104,7 +104,7 @@ function StoryEmblem({ type }) {
   );
 }
 
-export function StoriesSection({ sfx }) {
+export function StoriesSection({ sfx, bgm }) {
   const { stories } = CONTENT;
   const count = stories.items.length; // 4 cuentos (90° cada uno)
   const stepAngle = 360 / count;
@@ -187,6 +187,7 @@ export function StoriesSection({ sfx }) {
   const handleOpenReader = (story) => {
     sfx.playSoftPop(1.12);
     sfx.vibrate(14);
+    bgm?.suspend('story');
     setReadingStory(story);
     storyMusic.playStoryTheme(story.id);
   };
@@ -195,7 +196,15 @@ export function StoriesSection({ sfx }) {
     sfx.playSoftPop(0.9);
     storyMusic.stopStoryTheme(false);
     setReadingStory(null);
+    bgm?.resume('story');
   };
+
+  const resumeBgm = bgm?.resume;
+  useEffect(() => {
+    return () => {
+      resumeBgm?.('story');
+    };
+  }, [resumeBgm]);
 
   return (
     <section id="cuentos" className="relative px-5 py-24">

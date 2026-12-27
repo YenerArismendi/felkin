@@ -733,7 +733,7 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
   );
 }
 
-export function VintageAlbumView({ sfx, onBack }) {
+export function VintageAlbumView({ sfx, bgm, onBack }) {
   const { album, meta } = CONTENT;
   const [isOpen, setIsOpen] = useState(false);
   const [pageIdx, setPageIdx] = useState(0);
@@ -816,6 +816,7 @@ export function VintageAlbumView({ sfx, onBack }) {
   const handleOpenCollage = (moment) => {
     sfx.playSparkle();
     sfx.vibrate([12, 24, 14]);
+    bgm?.suspend('collage');
     setCollageMoment(moment);
     collageAudio.play({ audioFile: moment.collageAudioFile });
   };
@@ -824,7 +825,15 @@ export function VintageAlbumView({ sfx, onBack }) {
     sfx.playSoftPop(0.9);
     collageAudio.stop(false);
     setCollageMoment(null);
+    bgm?.resume('collage');
   };
+
+  const resumeBgm = bgm?.resume;
+  useEffect(() => {
+    return () => {
+      resumeBgm?.('collage');
+    };
+  }, [resumeBgm]);
 
   const animateFluidTurn = (targetIdx, initialProgress = null) => {
     const currentBase = turnState ? turnState.targetIdx : pageIdx;

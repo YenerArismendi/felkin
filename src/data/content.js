@@ -35,6 +35,29 @@ export const CONTENT = {
     confettiClimax: ['#F6C46D', '#FFAD85', '#FF7D6B', '#FDE68A', '#94A3B8', '#FFF6EB'],
   },
 
+  /**
+   * PLAYLIST DE FONDO ALEATORIA:
+   * Cada vez que se abre la página completa, elige una canción al azar
+   * y al terminar pasa a otra sin repetir la anterior.
+   */
+  playlist: [
+    {
+      id: 'quisiera-ser',
+      title: 'Quisiera Ser · Luis Silva',
+      src: './audio/quisiera-ser.mp3',
+    },
+    {
+      id: 'la-nota-mas-linda',
+      title: 'La Nota Más Linda',
+      src: './audio/la-nota-mas-linda.mp3',
+    },
+    {
+      id: 'cuando-el-agua-hirviendo',
+      title: 'Cuando el agua hirviendo',
+      src: './audio/cuando-el-agua-hirviendo.mp3',
+    },
+  ],
+
   hero: {
     eyebrow: 'CAPÍTULO 01 · NUESTRO RINCÓN',
     headlineTop: 'Siempre he sido alguien',
