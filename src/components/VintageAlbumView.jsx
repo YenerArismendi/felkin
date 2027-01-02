@@ -23,6 +23,7 @@ import {
   Play,
   Sparkles,
   Star,
+  Video,
   X,
 } from 'lucide-react';
 import { CONTENT } from '../data/content';
@@ -111,8 +112,9 @@ function AlbumPaperSheet({
 }) {
   const hasGallery =
     page.type === 'moment' && Array.isArray(page.data.gallery) && page.data.gallery.length > 1;
+  const hasVideo = page.type === 'moment' && Boolean(page.data.video?.src);
   const hasMusicalView =
-    hasGallery || (page.type === 'moment' && Boolean(page.data.collageAudioFile));
+    hasGallery || hasVideo || (page.type === 'moment' && Boolean(page.data.collageAudioFile));
   const isLongDesc =
     page.type === 'moment' &&
     (page.data.description.length > 175 || page.data.description.includes('\n'));
@@ -211,7 +213,7 @@ function AlbumPaperSheet({
                     {hasGallery ? (
                       <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] font-medium text-[#FBF0DC] backdrop-blur-md">
                         <Images className="h-3 w-3 text-[#F6C46D]" />
-                        {page.data.gallery.length} fotos
+                        {page.data.gallery.length} fotos{hasVideo ? ' + video' : ''}
                       </span>
                     ) : hasMusicalView ? (
                       <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/55 px-2.5 py-1 font-mono text-[9.5px] font-medium text-[#FBF0DC] backdrop-blur-md">
@@ -338,7 +340,10 @@ function AlbumPaperSheet({
                   {hasGallery ? (
                     <>
                       <Images className="h-4 w-4 text-[#E6C584]" />
-                      <span>Ver más · Collage ({page.data.gallery.length} fotos)</span>
+                      <span>
+                        Ver más · Collage ({page.data.gallery.length} fotos
+                        {hasVideo ? ' + video' : ''})
+                      </span>
                       <Music className="h-3.5 w-3.5 text-[#E6C584]/90" />
                     </>
                   ) : (
@@ -558,52 +563,106 @@ function VintageCollageModal({ moment, collageAudio, sfx, onClose }) {
           {/* RESTO DE FOTOS EN COLLAGE ESCALONADO TIPO MESA DE ÁLBUM */}
           {restPhotos.length > 0 && (
             <div className="mt-6 grid grid-cols-2 gap-4 px-1">
-              {restPhotos.map((photo, idx) => (
-                <motion.button
-                  key={photo.src}
-                  type="button"
-                  onClick={() => handleOpenZoom(idx + 1)}
-                  initial={{
-                    opacity: 0,
-                    y: 34,
-                    scale: 0.88,
-                    rotate: idx % 2 === 0 ? -7 : 7,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: idx % 2 === 1 ? 10 : 0,
-                    scale: 1,
-                    rotate: photo.tilt ?? (idx % 2 === 0 ? -2.6 : 2.4),
-                  }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 190,
-                    damping: 20,
-                    delay: 0.24 + idx * 0.16,
-                  }}
-                  whileHover={{ scale: 1.03, rotate: 0 }}
-                  whileTap={{ scale: 0.96 }}
-                  className="relative block rounded-sm bg-[#FBF6EC] p-2 pb-3 text-center shadow-[0_18px_40px_rgba(0,0,0,0.6)] ring-1 ring-[#C9B38C]/80 will-change-transform focus:outline-none"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${
-                      idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
+              {restPhotos.map((photo, idx) => {
+                const isLastOdd =
+                  restPhotos.length % 2 === 1 && idx === restPhotos.length - 1;
+                return (
+                  <motion.button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => handleOpenZoom(idx + 1)}
+                    initial={{
+                      opacity: 0,
+                      y: 34,
+                      scale: 0.88,
+                      rotate: idx % 2 === 0 ? -7 : 7,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: !isLastOdd && idx % 2 === 1 ? 10 : 0,
+                      scale: 1,
+                      rotate: photo.tilt ?? (idx % 2 === 0 ? -2.6 : 2.4),
+                    }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 190,
+                      damping: 20,
+                      delay: 0.24 + idx * 0.14,
+                    }}
+                    whileHover={{ scale: 1.03, rotate: 0 }}
+                    whileTap={{ scale: 0.96 }}
+                    className={`relative block rounded-sm bg-[#FBF6EC] p-2 pb-3 text-center shadow-[0_18px_40px_rgba(0,0,0,0.6)] ring-1 ring-[#C9B38C]/80 will-change-transform focus:outline-none ${
+                      isLastOdd ? 'col-span-2 mx-auto w-[72%] mt-2' : ''
                     }`}
-                  />
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#241813]">
-                    <img
-                      src={photo.src}
-                      alt={photo.caption}
-                      className="h-full w-full object-cover sepia-[0.05]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -top-2 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 ${
+                        idx % 2 === 0 ? '-rotate-3' : 'rotate-3'
+                      }`}
                     />
-                  </div>
-                  <p className="mt-2 font-hand text-base leading-tight text-[#4E3628]">
-                    {photo.caption}
-                  </p>
-                </motion.button>
-              ))}
+                    <div
+                      className={`w-full overflow-hidden rounded-[2px] bg-[#241813] ${
+                        isLastOdd ? 'aspect-[4/3]' : 'aspect-[3/4]'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        className="h-full w-full object-cover sepia-[0.05]"
+                      />
+                    </div>
+                    <p className="mt-2 font-hand text-base leading-tight text-[#4E3628]">
+                      {photo.caption}
+                    </p>
+                  </motion.button>
+                );
+              })}
             </div>
+          )}
+
+          {/* RECUERDO EN VIDEO TIPO POLAROID CINEMATOGRÁFICA */}
+          {moment.video?.src && (
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 185, damping: 22, delay: 0.45 }}
+              className="relative mx-auto mt-8 w-full max-w-[340px] rounded-sm bg-[#FBF6EC] p-3 pb-4 text-center shadow-[0_24px_55px_rgba(0,0,0,0.65)] ring-1 ring-[#C9B38C]/80"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rotate-1 rounded-[2px] border border-[#D4C09B]/60 bg-[#E8D8B9]/80 shadow-sm"
+              />
+              <PhotoCorners />
+
+              <div className="mb-2 flex items-center justify-between px-1 font-mono text-[9.5px] tracking-[0.16em] text-[#7A5D43] uppercase">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#6B3B2A]">
+                  <Video className="h-3.5 w-3.5" />
+                  Recuerdo en video
+                </span>
+                <span>{moment.dateStamp}</span>
+              </div>
+
+              <div className="overflow-hidden rounded-[2px] bg-[#160F0C]">
+                <video
+                  src={moment.video.src}
+                  poster={moment.video.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => {
+                    if (collageAudio.isPlaying) {
+                      collageAudio.stop(false);
+                    }
+                  }}
+                  className="max-h-[420px] w-full object-contain bg-black"
+                />
+              </div>
+
+              <p className="mt-2.5 font-hand text-xl text-[#4E3628]">
+                {moment.video.caption}
+              </p>
+            </motion.div>
           )}
 
           {/* Carta manuscrita debajo del collage */}

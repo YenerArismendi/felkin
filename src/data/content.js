@@ -56,6 +56,11 @@ export const CONTENT = {
       title: 'Cuando el agua hirviendo',
       src: './audio/cuando-el-agua-hirviendo.mp3',
     },
+    {
+      id: 'materia-gris',
+      title: 'Materia Gris',
+      src: './audio/materia-gris.m4a',
+    },
   ],
 
   hero: {
@@ -728,6 +733,61 @@ export const CONTENT = {
         collageSongTitle: 'La Nota Más Linda',
         collageAudioFile: './audio/la-nota-mas-linda.mp3',
         tint: 'from-[#1F2A24] via-[#4A2528] to-[#A66A46]',
+      },
+      {
+        id: 'ano-nuevo-2027',
+        romanPage: 'V',
+        isPrimary: true,
+        isExample: false,
+        stampLabel: 'AÑO NUEVO · 6 FOTOS + VIDEO',
+        date: '31 de diciembre de 2026',
+        dateStamp: '31 DIC 2026',
+        title: 'Año nuevo, nueva vida contigo',
+        location: 'Recibiendo el 2027 juntos',
+        description:
+          'Año nuevo, nueva vida. Un año más, pero no es simplemente un año más: es el hecho de que empecé el año con la niña más preciosa que he podido conocer; mi futura novia, futura esposa y futura madre de mis hijos.\n\nEres todo lo que está bien en mi vida. Doy gracias al que tenga que darle gracias —Dios, el universo, las constelaciones o sea lo que te haya puesto en mi vida—; me estás arreglando la vida, me haces más feliz y simplemente quiero que este no sea el último año, quiero que vengan muchísimos más y que en todos pueda verte a los ojos y seguir sintiéndome el hombre más afortunado de este planeta Tierra.',
+        handwrittenNote: '“El primero de muchísimos años juntos.”',
+        image: './fotos/31%20DICIEMBRE/FOTO%20PRINCIPAL.jpeg',
+        gallery: [
+          {
+            src: './fotos/31%20DICIEMBRE/FOTO%20PRINCIPAL.jpeg',
+            caption: 'Empezando el año contigo',
+            tilt: -1.2,
+          },
+          {
+            src: './fotos/31%20DICIEMBRE/PRIMERA%20FOTO.jpeg',
+            caption: 'La niña más preciosa',
+            tilt: -2.4,
+          },
+          {
+            src: './fotos/31%20DICIEMBRE/SEGUNDA%20FOTO.jpeg',
+            caption: 'Todo lo que está bien en mi vida',
+            tilt: 2.3,
+          },
+          {
+            src: './fotos/31%20DICIEMBRE/TERCER%20FOTO.jpeg',
+            caption: 'Gracias al universo por traerte',
+            tilt: -2.1,
+          },
+          {
+            src: './fotos/31%20DICIEMBRE/CUARTA%20FOTO.jpeg',
+            caption: 'Me haces infinitamente feliz',
+            tilt: 2.4,
+          },
+          {
+            src: './fotos/31%20DICIEMBRE/QUINTA%20FOTO.jpeg',
+            caption: 'El hombre más afortunado del planeta',
+            tilt: -1.8,
+          },
+        ],
+        video: {
+          src: './fotos/31%20DICIEMBRE/video-fin-de-ano.mp4',
+          poster: './fotos/31%20DICIEMBRE/FOTO%20PRINCIPAL.jpeg',
+          caption: 'Video de fin de año · Recibiendo el 2027 juntos',
+        },
+        collageSongTitle: 'Materia Gris',
+        collageAudioFile: './audio/materia-gris.m4a',
+        tint: 'from-[#182038] via-[#3A2B4C] to-[#C28D54]',
       },
     ],
   },

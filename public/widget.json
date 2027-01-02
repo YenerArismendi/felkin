@@ -2,8 +2,8 @@
   "title": "Aishiteru",
   "albumUrl": "https://yenerarismendi.github.io/felkin/#/album",
   "widgetUrl": "https://yenerarismendi.github.io/felkin/#/widget",
-  "updatedAt": "2026-12-27T01:46:07.001Z",
-  "count": 9,
+  "updatedAt": "2027-01-02T02:54:28.624Z",
+  "count": 15,
   "photos": [
     {
       "src": "https://yenerarismendi.github.io/felkin/fotos/PRIMERA%20SALIDA/primer-salida-1.avif",
@@ -67,6 +67,48 @@
       "caption": "Amo que estemos en esto",
       "date": "24 DIC 2026",
       "momentTitle": "Primera Navidad juntos"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/FOTO%20PRINCIPAL.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/FOTO%20PRINCIPAL.jpeg",
+      "caption": "Empezando el año contigo",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/PRIMERA%20FOTO.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/PRIMERA%20FOTO.jpeg",
+      "caption": "La niña más preciosa",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/SEGUNDA%20FOTO.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/SEGUNDA%20FOTO.jpeg",
+      "caption": "Todo lo que está bien en mi vida",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/TERCER%20FOTO.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/TERCER%20FOTO.jpeg",
+      "caption": "Gracias al universo por traerte",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/CUARTA%20FOTO.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/CUARTA%20FOTO.jpeg",
+      "caption": "Me haces infinitamente feliz",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
+    },
+    {
+      "src": "https://yenerarismendi.github.io/felkin/fotos/31%20DICIEMBRE/QUINTA%20FOTO.jpeg",
+      "relativeSrc": "./fotos/31%20DICIEMBRE/QUINTA%20FOTO.jpeg",
+      "caption": "El hombre más afortunado del planeta",
+      "date": "31 DIC 2026",
+      "momentTitle": "Año nuevo, nueva vida contigo"
     }
   ]
 }
